@@ -1,0 +1,1058 @@
+[
+  {
+    "note": "Поток — обзор",
+    "project": "fbs",
+    "file": "README.md",
+    "line": 1,
+    "anchor": "учебная обезличенная копия",
+    "sha256": "62bebd0c2e6797aab24f2f78dd3efcd0cc4cc1755f1356b4867af4efe27cfa70"
+  },
+  {
+    "note": "Поток — карта кода",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 8684,
+    "anchor": "async function handle(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — карта кода",
+    "project": "fbs",
+    "file": "static/index.html",
+    "line": 2586,
+    "anchor": "<script type=\"module\">",
+    "sha256": "0b682ede4363f1d82240c0794bd7c736ef1c6e9dacf69b7c028fdcbaab00c711"
+  },
+  {
+    "note": "Поток — пользователи и кабинеты",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 83,
+    "anchor": "const ACCOUNT_NAMES",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — пользователи и кабинеты",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 8638,
+    "anchor": "async function session(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — путь заказа WB",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 7742,
+    "anchor": "async function take(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — путь заказа WB",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 4802,
+    "anchor": "async function makeDemand(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — путь заказа WB",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 4099,
+    "anchor": "async function deliver(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — путь заказа Ozon",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 1314,
+    "anchor": "async function ozShip(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — путь заказа Ozon",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 1533,
+    "anchor": "async function ozLabel(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — путь заказа Ozon",
+    "project": "fbs",
+    "file": "ozon-batches.mjs",
+    "line": 13,
+    "anchor": "oz_batch_preview",
+    "sha256": "4a75a3dc78884e5de0d4b85f30f7423961926a6232faa48df03ee226e76e81b3"
+  },
+  {
+    "note": "Поток — партии Ozon",
+    "project": "fbs",
+    "file": "ozon-batches.mjs",
+    "line": 26,
+    "anchor": "oz_batch_operation",
+    "sha256": "4a75a3dc78884e5de0d4b85f30f7423961926a6232faa48df03ee226e76e81b3"
+  },
+  {
+    "note": "Поток — партии Ozon",
+    "project": "fbs",
+    "file": "docs/ozon-batches.md",
+    "line": 22,
+    "anchor": "Сохранность и восстановление",
+    "sha256": "b24ed90fa2f877b08e9d0ed45d73e34de828e25d6b3198b3dceca9e6957250f1"
+  },
+  {
+    "note": "Поток — маркировка",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 3097,
+    "anchor": "export function stripChz(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — маркировка",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 3149,
+    "anchor": "async function saveKi(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — маркировка",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 3276,
+    "anchor": "async function saveSticker(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — сканирование и печать",
+    "project": "fbs",
+    "file": "static/index.html",
+    "line": 4953,
+    "anchor": "navigator.bluetooth",
+    "sha256": "0b682ede4363f1d82240c0794bd7c736ef1c6e9dacf69b7c028fdcbaab00c711"
+  },
+  {
+    "note": "Поток — сканирование и печать",
+    "project": "fbs",
+    "file": "static/scan-code.mjs",
+    "line": 18,
+    "anchor": "fromRuLayout",
+    "sha256": "466b65d71f32f718634333608c2effc56db12d2df243e4d72661ac3c9176cc82"
+  },
+  {
+    "note": "Поток — сканирование и печать",
+    "project": "fbs",
+    "file": "ozon-label-worker.mjs",
+    "line": 2,
+    "anchor": "parentPort",
+    "sha256": "75250f0f53efb9edb76eba3c9a39e3c8d560fcc6a8202471f952a981ad3abcf6"
+  },
+  {
+    "note": "Поток — склад и инвентаризация",
+    "project": "fbs",
+    "file": "inventory.mjs",
+    "line": 6,
+    "anchor": "export",
+    "sha256": "e6a99a6797e4ab3341699f3136fa4b32047da3baba5f65c5ff382ad040555e03"
+  },
+  {
+    "note": "Поток — склад и инвентаризация",
+    "project": "fbs",
+    "file": "warehouse-runtime.mjs",
+    "line": 17,
+    "anchor": "'/slot/check/open'",
+    "sha256": "360de09e462e3cfbe4d1f2e1f79d861134eeb36321935aeb080dc3ec93595f7c"
+  },
+  {
+    "note": "Поток — склад и инвентаризация",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 6123,
+    "anchor": "async function slotWork(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — приёмка",
+    "project": "fbs",
+    "file": "receiving.mjs",
+    "line": 146,
+    "anchor": "EMISSION_MAX_POSITIONS",
+    "sha256": "53f188cf59ea6ef658520a969f750056de05118d4fcbf98f9fc1366447f7dc1c"
+  },
+  {
+    "note": "Поток — приёмка",
+    "project": "fbs",
+    "file": "receiving.mjs",
+    "line": 1341,
+    "anchor": "path === '/receiving/queue'",
+    "sha256": "53f188cf59ea6ef658520a969f750056de05118d4fcbf98f9fc1366447f7dc1c"
+  },
+  {
+    "note": "Поток — приёмка",
+    "project": "fbs",
+    "file": "receiving.mjs",
+    "line": 2176,
+    "anchor": "path === '/receiving/sheet-place'",
+    "sha256": "53f188cf59ea6ef658520a969f750056de05118d4fcbf98f9fc1366447f7dc1c"
+  },
+  {
+    "note": "Поток — возвраты",
+    "project": "fbs",
+    "file": "returns.mjs",
+    "line": 3,
+    "anchor": "Фото хранятся файлами",
+    "sha256": "ef0e3b94d41fa79d47d01c28ddcae748d86efcd6cfe85211603c6e88c4e7ec7a"
+  },
+  {
+    "note": "Поток — возвраты",
+    "project": "fbs",
+    "file": "returns.mjs",
+    "line": 31,
+    "anchor": "DEFAULT_KEEP_LOCAL_DAYS",
+    "sha256": "ef0e3b94d41fa79d47d01c28ddcae748d86efcd6cfe85211603c6e88c4e7ec7a"
+  },
+  {
+    "note": "Поток — возвраты",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 8670,
+    "anchor": "const returnsCtrl",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — итоги",
+    "project": "fbs",
+    "file": "stats.mjs",
+    "line": 4,
+    "anchor": "export const IDLE_MS",
+    "sha256": "3282124791a250b240f21dc709d280ab70c3a5d295d52d59f07813f012a803dc"
+  },
+  {
+    "note": "Поток — итоги",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 3878,
+    "anchor": "async function stats(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — интеграции",
+    "project": "fbs",
+    "file": "ms-request-queue.mjs",
+    "line": 9,
+    "anchor": "export",
+    "sha256": "c6c68f2f0b846e3884edfcae2cb38e0f3a52b0359b8947dc2f9444665ee110f8"
+  },
+  {
+    "note": "Поток — интеграции",
+    "project": "fbs",
+    "file": "paged-rows.mjs",
+    "line": 4,
+    "anchor": "export",
+    "sha256": "66b5c9deb04b3cff83ca6e97cc9c28f0b51655113e865a39c10d5cf0c71981a6"
+  },
+  {
+    "note": "Поток — интеграции",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 760,
+    "anchor": "application/json;charset=utf-8",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — три базы данных",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 2854,
+    "anchor": "async function openDb(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — три базы данных",
+    "project": "fbs",
+    "file": "new-order-runtime.mjs",
+    "line": 68,
+    "anchor": "new-orders.sqlite",
+    "sha256": "49a47ce6dec6aead8ceccdfaad20977978652c4980378178999afb779084957c"
+  },
+  {
+    "note": "Поток — три базы данных",
+    "project": "fbs",
+    "file": "warehouse-runtime.mjs",
+    "line": 63,
+    "anchor": "'warehouse.sqlite'",
+    "sha256": "360de09e462e3cfbe4d1f2e1f79d861134eeb36321935aeb080dc3ec93595f7c"
+  },
+  {
+    "note": "Поток — журналы и восстановление",
+    "project": "fbs",
+    "file": "warehouse-runtime.mjs",
+    "line": 68,
+    "anchor": "CREATE TABLE IF NOT EXISTS operation",
+    "sha256": "360de09e462e3cfbe4d1f2e1f79d861134eeb36321935aeb080dc3ec93595f7c"
+  },
+  {
+    "note": "Поток — журналы и восстановление",
+    "project": "fbs",
+    "file": "docs/full-operations.md",
+    "line": 8,
+    "anchor": "warehouse_pending",
+    "sha256": "2488f5d8aa66a7db89d37a93e5cd69cce634cde2740e746b7e220d995d3c5672"
+  },
+  {
+    "note": "Поток — журналы и восстановление",
+    "project": "fbs",
+    "file": "new-order-runtime.mjs",
+    "line": 92,
+    "anchor": "operation_intent",
+    "sha256": "49a47ce6dec6aead8ceccdfaad20977978652c4980378178999afb779084957c"
+  },
+  {
+    "note": "Поток — резервы и недостача",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 5179,
+    "anchor": "async function processReserve(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — резервы и недостача",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 5307,
+    "anchor": "export async function retryNewReserves(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — резервы и недостача",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 4537,
+    "anchor": "async function writeOffSupply(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — допуск и загрузчик",
+    "project": "fbs",
+    "file": "deploy/runtime.mjs",
+    "line": 18,
+    "anchor": "export function validateActivation",
+    "sha256": "dacff2da024affed0b9c583d87be27f6669c871c9d6a5e2f2d83f5aab1eb906f"
+  },
+  {
+    "note": "Поток — допуск и загрузчик",
+    "project": "fbs",
+    "file": "deploy/runtime.mjs",
+    "line": 53,
+    "anchor": "export function buildEnvironment",
+    "sha256": "dacff2da024affed0b9c583d87be27f6669c871c9d6a5e2f2d83f5aab1eb906f"
+  },
+  {
+    "note": "Поток — допуск и загрузчик",
+    "project": "fbs",
+    "file": "warehouse-runtime.mjs",
+    "line": 40,
+    "anchor": "warehouseRouteAllowed",
+    "sha256": "360de09e462e3cfbe4d1f2e1f79d861134eeb36321935aeb080dc3ec93595f7c"
+  },
+  {
+    "note": "Поток — размещение",
+    "project": "fbs",
+    "file": "deploy/production.compose.json",
+    "line": 52,
+    "anchor": "healthcheck",
+    "sha256": "963be7ddfa469fe432ce4eecab63cbb5074fbc6a819c278f54575b496ac3adb6"
+  },
+  {
+    "note": "Поток — размещение",
+    "project": "fbs",
+    "file": "deploy/runtime.mjs",
+    "line": 112,
+    "anchor": "server.listen(8443",
+    "sha256": "dacff2da024affed0b9c583d87be27f6669c871c9d6a5e2f2d83f5aab1eb906f"
+  },
+  {
+    "note": "Поток — API по задачам",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 8752,
+    "anchor": "async function authed(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Поток — API по задачам",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 5472,
+    "anchor": "async function clientErrorsRoute(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "BaseWork — обзор",
+    "project": "basework",
+    "file": "START_HERE.md",
+    "line": 6,
+    "anchor": "Назначение проекта",
+    "sha256": "a8f6125f224ec46d006b384616bf630244be772d694763f23b2a7783417ec318"
+  },
+  {
+    "note": "BaseWork — карта кода",
+    "project": "basework",
+    "file": "backend/config/urls.py",
+    "line": 81,
+    "anchor": "urlpatterns =",
+    "sha256": "da4404815a3dabb585844db0bebd2194494fc9782ef35d52b29c0906258d6e6d"
+  },
+  {
+    "note": "BaseWork — карта кода",
+    "project": "basework",
+    "file": "DEPENDENCIES.md",
+    "line": 24,
+    "anchor": "Переходные компоненты",
+    "sha256": "6d93f3f2d8960d4349ab3d30373f4ef4f6fcc9b995a7d5e7bafcd9175f19b144"
+  },
+  {
+    "note": "BaseWork — вход и сессия",
+    "project": "basework",
+    "file": "backend/account_security/policy.py",
+    "line": 2,
+    "anchor": "SESSION_COOKIE_AGE",
+    "sha256": "d5abeb5207ecbb411a7d6dd064f4f7594c1ce1459e88cc39eaba7b6bd74ff2b7"
+  },
+  {
+    "note": "BaseWork — вход и сессия",
+    "project": "basework",
+    "file": "backend/account_security/middleware.py",
+    "line": 15,
+    "anchor": "class SessionGate",
+    "sha256": "8bce3ad84cae8e617ce3fdbb09a2c09e32b814990255050f1fc2ff9a3d5aa337"
+  },
+  {
+    "note": "BaseWork — вход и сессия",
+    "project": "basework",
+    "file": "backend/basework/password_views.py",
+    "line": 24,
+    "anchor": "def ",
+    "sha256": "5fc81a8b20ea3813561e5cb1a30321156c3da2f436cf5445e1fb1147794c44d5"
+  },
+  {
+    "note": "BaseWork — MFA и доверенные устройства",
+    "project": "basework",
+    "file": "backend/account_security/policy.py",
+    "line": 6,
+    "anchor": "SECURITY_TRUST_SECONDS",
+    "sha256": "d5abeb5207ecbb411a7d6dd064f4f7594c1ce1459e88cc39eaba7b6bd74ff2b7"
+  },
+  {
+    "note": "BaseWork — MFA и доверенные устройства",
+    "project": "basework",
+    "file": "backend/central/migrations/0009_rights_preserve_device_trust.py",
+    "line": 73,
+    "anchor": "class Migration",
+    "sha256": "4782d49cb25b14bdc8e9369e4ce300ef504bf5097dcd39cf8b3bfe6f78f72a7d"
+  },
+  {
+    "note": "BaseWork — MFA и доверенные устройства",
+    "project": "basework",
+    "file": "backend/basework/models.py",
+    "line": 21,
+    "anchor": "is_primary",
+    "sha256": "0721370ff34605219a77aea002b8c4a0ec0610be6a2e682319422c01e8b973f3"
+  },
+  {
+    "note": "BaseWork — права и роли",
+    "project": "basework",
+    "file": "backend/central/models.py",
+    "line": 74,
+    "anchor": "class Assignment",
+    "sha256": "69eebc9d354864f39977dc775884aa11ad41e7c9165a66fcdb6c3c4f39167bbc"
+  },
+  {
+    "note": "BaseWork — права и роли",
+    "project": "basework",
+    "file": "backend/central/models.py",
+    "line": 90,
+    "anchor": "class PersonalRule",
+    "sha256": "69eebc9d354864f39977dc775884aa11ad41e7c9165a66fcdb6c3c4f39167bbc"
+  },
+  {
+    "note": "BaseWork — права и роли",
+    "project": "basework",
+    "file": "backend/central/services.py",
+    "line": 88,
+    "anchor": "def explain(",
+    "sha256": "ec04f4feca07992fa05fb727d77430e0944ae1a22b23562f7ad609781aefa5e1"
+  },
+  {
+    "note": "BaseWork — реестр приложений",
+    "project": "basework",
+    "file": "backend/central/registry.py",
+    "line": 10,
+    "anchor": "FIELDS =",
+    "sha256": "4922761a70e1bdedcb33427ec1f92df1f2d435f83732c3522f5b3d47d763f985"
+  },
+  {
+    "note": "BaseWork — реестр приложений",
+    "project": "basework",
+    "file": "backend/central/registry.py",
+    "line": 67,
+    "anchor": "def prepare(",
+    "sha256": "4922761a70e1bdedcb33427ec1f92df1f2d435f83732c3522f5b3d47d763f985"
+  },
+  {
+    "note": "BaseWork — реестр приложений",
+    "project": "basework",
+    "file": "backend/central/embed.py",
+    "line": 19,
+    "anchor": "def catalog(",
+    "sha256": "ef09b6971ca41359d428f4cd0ac6713f55ac3419fe3a8437e144af5c37b48fd7"
+  },
+  {
+    "note": "BaseWork — запуск дочернего приложения",
+    "project": "basework",
+    "file": "backend/central/views.py",
+    "line": 164,
+    "anchor": "def launch(",
+    "sha256": "2fdafba484524000365a302895cf699cf5333e77eb078c9e7e3b2c6e9726f727"
+  },
+  {
+    "note": "BaseWork — запуск дочернего приложения",
+    "project": "basework",
+    "file": "backend/central/views.py",
+    "line": 186,
+    "anchor": "def redeem(",
+    "sha256": "2fdafba484524000365a302895cf699cf5333e77eb078c9e7e3b2c6e9726f727"
+  },
+  {
+    "note": "BaseWork — запуск дочернего приложения",
+    "project": "basework",
+    "file": "backend/central/exchange_v2.sql",
+    "line": 25,
+    "anchor": "interval '120 seconds'",
+    "sha256": "7426a0d0abf9b5907069db5c7f9040034c2b2b34806f57c08fd0569381ac50dd"
+  },
+  {
+    "note": "BaseWork — оболочка и iframe",
+    "project": "basework",
+    "file": "frontend/src/shell/Shell.tsx",
+    "line": 17,
+    "anchor": "const loadTimeoutMs",
+    "sha256": "67cc74e9e8b9f30e6729e662acbbb743d283762c7dd4f840805dcdf595ad66bd"
+  },
+  {
+    "note": "BaseWork — оболочка и iframe",
+    "project": "basework",
+    "file": "frontend/src/shell/protocol.ts",
+    "line": 1,
+    "anchor": "export",
+    "sha256": "be394558aaf9a1b2327c1e7fc5e09b45131de70a884b30fbac2131e3c347eb0e"
+  },
+  {
+    "note": "BaseWork — оболочка и iframe",
+    "project": "basework",
+    "file": "backend/central/embed.py",
+    "line": 79,
+    "anchor": "response['Permissions-Policy']",
+    "sha256": "ef09b6971ca41359d428f4cd0ac6713f55ac3419fe3a8437e144af5c37b48fd7"
+  },
+  {
+    "note": "BaseWork — присутствие",
+    "project": "basework",
+    "file": "backend/central/services.py",
+    "line": 50,
+    "anchor": "def can_view_presence",
+    "sha256": "ec04f4feca07992fa05fb727d77430e0944ae1a22b23562f7ad609781aefa5e1"
+  },
+  {
+    "note": "BaseWork — присутствие",
+    "project": "basework",
+    "file": "backend/central/presence_v1.sql",
+    "line": 4,
+    "anchor": "central_presence",
+    "sha256": "bad99efc76ca6ddf88666f5ffdbb8b9458b0b9d3a62194652ddd6b60f454d18b"
+  },
+  {
+    "note": "BaseWork — присутствие",
+    "project": "basework",
+    "file": "backend/account_security/middleware.py",
+    "line": 50,
+    "anchor": "background =",
+    "sha256": "8bce3ad84cae8e617ce3fdbb09a2c09e32b814990255050f1fc2ff9a3d5aa337"
+  },
+  {
+    "note": "BaseWork — офис",
+    "project": "basework",
+    "file": "frontend/src/office/OfficeView.tsx",
+    "line": 12,
+    "anchor": "export",
+    "sha256": "87fb86e6745304b2f2e947ff26f59a13ffc30d58cbb42d0680cf681a7b409f7a"
+  },
+  {
+    "note": "BaseWork — офис",
+    "project": "basework",
+    "file": "frontend/src/office/callManager.ts",
+    "line": 5,
+    "anchor": "export",
+    "sha256": "6dfa60c653f684676a3d40d27909323794cc2797b56b1df8b93aad80f19a5ca6"
+  },
+  {
+    "note": "BaseWork — офис",
+    "project": "basework",
+    "file": "backend/central/views.py",
+    "line": 243,
+    "anchor": "def directory(",
+    "sha256": "2fdafba484524000365a302895cf699cf5333e77eb078c9e7e3b2c6e9726f727"
+  },
+  {
+    "note": "BaseWork — загрузки loads",
+    "project": "basework",
+    "file": "backend/loads/app.py",
+    "line": 22,
+    "anchor": "DAG =",
+    "sha256": "b25f4884fe3f612128d23ccfbdfe48e3a3305d597144aa9d614069661e99a447"
+  },
+  {
+    "note": "BaseWork — загрузки loads",
+    "project": "basework",
+    "file": "backend/loads/app.py",
+    "line": 230,
+    "anchor": "(finish - begin).days >= 62",
+    "sha256": "b25f4884fe3f612128d23ccfbdfe48e3a3305d597144aa9d614069661e99a447"
+  },
+  {
+    "note": "BaseWork — загрузки loads",
+    "project": "basework",
+    "file": "backend/loads/app.py",
+    "line": 327,
+    "anchor": "/bridge/health",
+    "sha256": "b25f4884fe3f612128d23ccfbdfe48e3a3305d597144aa9d614069661e99a447"
+  },
+  {
+    "note": "BaseWork — фоновые задачи",
+    "project": "basework",
+    "file": "backend/central/urls.py",
+    "line": 11,
+    "anchor": "path('internal/job-issue'",
+    "sha256": "603643200a8157addd5c307659280871a60e953728336225d7071f1721393872"
+  },
+  {
+    "note": "BaseWork — фоновые задачи",
+    "project": "basework",
+    "file": "backend/central/views.py",
+    "line": 293,
+    "anchor": "def scheduled_job(",
+    "sha256": "2fdafba484524000365a302895cf699cf5333e77eb078c9e7e3b2c6e9726f727"
+  },
+  {
+    "note": "BaseWork — база и изоляция",
+    "project": "basework",
+    "file": "backend/central/sql_install.py",
+    "line": 13,
+    "anchor": "def install(",
+    "sha256": "fb1a99769be425422d222693cddbf2bca0c0af1807b6528427732711b86e36e7"
+  },
+  {
+    "note": "BaseWork — база и изоляция",
+    "project": "basework",
+    "file": "backend/central/health.py",
+    "line": 6,
+    "anchor": "def ready(",
+    "sha256": "c1e201dd4985a723f3adc308f125768702dd106f2ee364aad0361fdfd6676226"
+  },
+  {
+    "note": "BaseWork — база и изоляция",
+    "project": "basework",
+    "file": "backend/data_isolation/context.py",
+    "line": 63,
+    "anchor": "class ",
+    "sha256": "539a9b4a846a3548e63d6fa3ceb4d8bfcba50f076751cbcdceca396b4ee47582"
+  },
+  {
+    "note": "BaseWork — аудит и отмена",
+    "project": "basework",
+    "file": "backend/central/views.py",
+    "line": 106,
+    "anchor": "def history(",
+    "sha256": "2fdafba484524000365a302895cf699cf5333e77eb078c9e7e3b2c6e9726f727"
+  },
+  {
+    "note": "BaseWork — аудит и отмена",
+    "project": "basework",
+    "file": "backend/central/views.py",
+    "line": 115,
+    "anchor": "def undo(",
+    "sha256": "2fdafba484524000365a302895cf699cf5333e77eb078c9e7e3b2c6e9726f727"
+  },
+  {
+    "note": "BaseWork — аудит и отмена",
+    "project": "basework",
+    "file": "backend/central/sql_install.py",
+    "line": 28,
+    "anchor": "central_immutable",
+    "sha256": "fb1a99769be425422d222693cddbf2bca0c0af1807b6528427732711b86e36e7"
+  },
+  {
+    "note": "BaseWork — миграции",
+    "project": "basework",
+    "file": "backend/central/health.py",
+    "line": 30,
+    "anchor": "0022_office_directory",
+    "sha256": "c1e201dd4985a723f3adc308f125768702dd106f2ee364aad0361fdfd6676226"
+  },
+  {
+    "note": "BaseWork — миграции",
+    "project": "basework",
+    "file": "backend/central/migrations/0022_office_directory.py",
+    "line": 30,
+    "anchor": "class Migration",
+    "sha256": "274348730c2ed46b2d4545d2dffc7737b6a6d869d0126bea293107d93c06bd1e"
+  },
+  {
+    "note": "BaseWork — профили запуска",
+    "project": "basework",
+    "file": "backend/config/server_guard.py",
+    "line": 32,
+    "anchor": "def validate(",
+    "sha256": "f0e6fc54e44ba0dfc15948c0459da9eadda0d5ff69a8deac15a18167f64432a9"
+  },
+  {
+    "note": "BaseWork — профили запуска",
+    "project": "basework",
+    "file": "frontend/vite.config.mjs",
+    "line": 6,
+    "anchor": "const profile =",
+    "sha256": "758c0078b73475781f8e405b1987b601876010cd9d26bb9797718386e048fa13"
+  },
+  {
+    "note": "BaseWork — размещение",
+    "project": "basework",
+    "file": "deploy/Dockerfile",
+    "line": 2,
+    "anchor": "FROM",
+    "sha256": "84ac96b536eb6c7c49ec178b72deafd8dbd784597633f3b908267f9ae0fd4d7d"
+  },
+  {
+    "note": "BaseWork — размещение",
+    "project": "basework",
+    "file": "deploy/backup_runtime.py",
+    "line": 16,
+    "anchor": "def backup(",
+    "sha256": "f064e6cce1f63ddcfdc776a77c92681f3070da24e7418e7108b3e922858916ed"
+  },
+  {
+    "note": "BaseWork — API по задачам",
+    "project": "basework",
+    "file": "backend/central/urls.py",
+    "line": 4,
+    "anchor": "urlpatterns",
+    "sha256": "603643200a8157addd5c307659280871a60e953728336225d7071f1721393872"
+  },
+  {
+    "note": "BaseWork — API по задачам",
+    "project": "basework",
+    "file": "backend/config/urls.py",
+    "line": 12,
+    "anchor": "def ready(",
+    "sha256": "da4404815a3dabb585844db0bebd2194494fc9782ef35d52b29c0906258d6e6d"
+  },
+  {
+    "note": "Диагностика — сервис не готов",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 8694,
+    "anchor": "path === '/health/ready'",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Диагностика — сервис не готов",
+    "project": "fbs",
+    "file": "deploy/production.compose.json",
+    "line": 57,
+    "anchor": "s.bfree/s.blocks",
+    "sha256": "963be7ddfa469fe432ce4eecab63cbb5074fbc6a819c278f54575b496ac3adb6"
+  },
+  {
+    "note": "Диагностика — сервис не готов",
+    "project": "basework",
+    "file": "backend/central/health.py",
+    "line": 6,
+    "anchor": "def ready(",
+    "sha256": "c1e201dd4985a723f3adc308f125768702dd106f2ee364aad0361fdfd6676226"
+  },
+  {
+    "note": "Диагностика — вход и доступ",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 8724,
+    "anchor": "Под этой учёткой вошли с другого телефона",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Диагностика — вход и доступ",
+    "project": "basework",
+    "file": "backend/account_security/middleware.py",
+    "line": 43,
+    "anchor": "mfa_required",
+    "sha256": "8bce3ad84cae8e617ce3fdbb09a2c09e32b814990255050f1fc2ff9a3d5aa337"
+  },
+  {
+    "note": "Диагностика — модуль не открывается",
+    "project": "basework",
+    "file": "frontend/src/shell/Shell.tsx",
+    "line": 17,
+    "anchor": "const loadTimeoutMs",
+    "sha256": "67cc74e9e8b9f30e6729e662acbbb743d283762c7dd4f840805dcdf595ad66bd"
+  },
+  {
+    "note": "Диагностика — модуль не открывается",
+    "project": "basework",
+    "file": "backend/central/embed.py",
+    "line": 78,
+    "anchor": "Content-Security-Policy",
+    "sha256": "ef09b6971ca41359d428f4cd0ac6713f55ac3419fe3a8437e144af5c37b48fd7"
+  },
+  {
+    "note": "Диагностика — заказ не появился",
+    "project": "fbs",
+    "file": "new-order-runtime.mjs",
+    "line": 12,
+    "anchor": "orderAdmission",
+    "sha256": "49a47ce6dec6aead8ceccdfaad20977978652c4980378178999afb779084957c"
+  },
+  {
+    "note": "Диагностика — заказ не появился",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 5567,
+    "anchor": "async function assembly(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Диагностика — скан не принимается",
+    "project": "fbs",
+    "file": "static/scan-code.mjs",
+    "line": 18,
+    "anchor": "fromRuLayout",
+    "sha256": "466b65d71f32f718634333608c2effc56db12d2df243e4d72661ac3c9176cc82"
+  },
+  {
+    "note": "Диагностика — скан не принимается",
+    "project": "fbs",
+    "file": "docs/inventory-product.md",
+    "line": 19,
+    "anchor": "Повторить сохранение скана",
+    "sha256": "1c3d40ca3ccd538b02d495fd0a032466f7a0f6890ce4a9ab3d84bf0cfe583e69"
+  },
+  {
+    "note": "Диагностика — печать не работает",
+    "project": "fbs",
+    "file": "pdf-worker-loading.test.mjs",
+    "line": 112,
+    "anchor": "test(",
+    "sha256": "e9f72a248eeba246814d8398898166b32781c4eab9823aa27f0ca759fd75fd84"
+  },
+  {
+    "note": "Диагностика — печать не работает",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 3276,
+    "anchor": "async function saveSticker(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Диагностика — этикетка Ozon не готова",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 1533,
+    "anchor": "async function ozLabel(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Диагностика — этикетка Ozon не готова",
+    "project": "fbs",
+    "file": "ozon-labels.mjs",
+    "line": 4,
+    "anchor": "export",
+    "sha256": "346051de9ed0e5119220e8c615069af5ecb69591407e85f41058ab56e8f32292"
+  },
+  {
+    "note": "Диагностика — этикетка Ozon не готова",
+    "project": "fbs",
+    "file": "ozon-label-worker.mjs",
+    "line": 2,
+    "anchor": "parentPort",
+    "sha256": "75250f0f53efb9edb76eba3c9a39e3c8d560fcc6a8202471f952a981ad3abcf6"
+  },
+  {
+    "note": "Диагностика — операция зависла",
+    "project": "fbs",
+    "file": "docs/full-operations.md",
+    "line": 68,
+    "anchor": "Неизвестный результат",
+    "sha256": "2488f5d8aa66a7db89d37a93e5cd69cce634cde2740e746b7e220d995d3c5672"
+  },
+  {
+    "note": "Диагностика — операция зависла",
+    "project": "fbs",
+    "file": "docs/ozon-batches.md",
+    "line": 26,
+    "anchor": "attempted",
+    "sha256": "b24ed90fa2f877b08e9d0ed45d73e34de828e25d6b3198b3dceca9e6957250f1"
+  },
+  {
+    "note": "Диагностика — остатки не совпадают",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 5924,
+    "anchor": "async function inventoryRoute(",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Диагностика — остатки не совпадают",
+    "project": "fbs",
+    "file": "docs/inventory-product.md",
+    "line": 36,
+    "anchor": "Перед созданием приложение сравнивает",
+    "sha256": "1c3d40ca3ccd538b02d495fd0a032466f7a0f6890ce4a9ab3d84bf0cfe583e69"
+  },
+  {
+    "note": "Диагностика — приёмка и возвраты",
+    "project": "fbs",
+    "file": "receiving.mjs",
+    "line": 146,
+    "anchor": "EMISSION_MAX_POSITIONS",
+    "sha256": "53f188cf59ea6ef658520a969f750056de05118d4fcbf98f9fc1366447f7dc1c"
+  },
+  {
+    "note": "Диагностика — приёмка и возвраты",
+    "project": "fbs",
+    "file": "returns.mjs",
+    "line": 1342,
+    "anchor": "path === '/returns/photo-retry'",
+    "sha256": "ef0e3b94d41fa79d47d01c28ddcae748d86efcd6cfe85211603c6e88c4e7ec7a"
+  },
+  {
+    "note": "Диагностика — внешнее API и лимиты",
+    "project": "fbs",
+    "file": "ms-request-queue.mjs",
+    "line": 9,
+    "anchor": "export",
+    "sha256": "c6c68f2f0b846e3884edfcae2cb38e0f3a52b0359b8947dc2f9444665ee110f8"
+  },
+  {
+    "note": "Диагностика — внешнее API и лимиты",
+    "project": "fbs",
+    "file": "server.mjs",
+    "line": 1899,
+    "anchor": "export const msRetry",
+    "sha256": "af4e0cd76fc81741d4c55fc305faecb61653412aa0bd823dc2457cd1f5313542"
+  },
+  {
+    "note": "Диагностика — внешнее API и лимиты",
+    "project": "fbs",
+    "file": "paged-rows.mjs",
+    "line": 4,
+    "anchor": "export",
+    "sha256": "66b5c9deb04b3cff83ca6e97cc9c28f0b51655113e865a39c10d5cf0c71981a6"
+  },
+  {
+    "note": "Диагностика — загрузки loads",
+    "project": "basework",
+    "file": "backend/loads/app.py",
+    "line": 253,
+    "anchor": "/api/v2/dags/",
+    "sha256": "b25f4884fe3f612128d23ccfbdfe48e3a3305d597144aa9d614069661e99a447"
+  },
+  {
+    "note": "Диагностика — загрузки loads",
+    "project": "basework",
+    "file": "backend/loads/test_app.py",
+    "line": 11,
+    "anchor": "class ",
+    "sha256": "c8d85192edacc584e8fd4f0053dd0530c0eccbbf048554b1c97c402cfb4fa9f7"
+  },
+  {
+    "note": "Обслуживание — локальные проверки",
+    "project": "fbs",
+    "file": "test-support/warehouse-cycle-ui.mjs",
+    "line": 6,
+    "anchor": "AUDIT_UI_DIR",
+    "sha256": "11736390e607d063c3b12aebcce1748660b4f1477d4aa4aa9750d06f6734a111"
+  },
+  {
+    "note": "Обслуживание — локальные проверки",
+    "project": "basework",
+    "file": "frontend/package.json",
+    "line": 9,
+    "anchor": "\"test\"",
+    "sha256": "bb565ce00c27bc510244f5407265c874a63512f2856504252badb828c2b54aa4"
+  },
+  {
+    "note": "Обслуживание — локальные проверки",
+    "project": "basework",
+    "file": "backend/config/basework_local_checks.py",
+    "line": 4,
+    "anchor": "INSTALLED_APPS",
+    "sha256": "b4ecc2f0baec03a4b6d2711622342f4ea4c7ce21038024b22a0c8a368de0c6a7"
+  },
+  {
+    "note": "Обслуживание — резервные копии",
+    "project": "fbs",
+    "file": "deploy/backup.py",
+    "line": 19,
+    "anchor": "NAMES =",
+    "sha256": "fce156e8a54ae2faa394eadf0d80945ae1121e567f4b3d30ed26ede564437fd3"
+  },
+  {
+    "note": "Обслуживание — резервные копии",
+    "project": "fbs",
+    "file": "deploy/backup.py",
+    "line": 299,
+    "anchor": "parser.add_argument(\"--directory\"",
+    "sha256": "fce156e8a54ae2faa394eadf0d80945ae1121e567f4b3d30ed26ede564437fd3"
+  },
+  {
+    "note": "Обслуживание — резервные копии",
+    "project": "basework",
+    "file": "deploy/backup_runtime.py",
+    "line": 16,
+    "anchor": "def backup(",
+    "sha256": "f064e6cce1f63ddcfdc776a77c92681f3070da24e7418e7108b3e922858916ed"
+  },
+  {
+    "note": "Обслуживание — восстановление",
+    "project": "fbs",
+    "file": "deploy/backup.py",
+    "line": 298,
+    "anchor": "choices=[\"backup\", \"verify\", \"restore-test\"]",
+    "sha256": "fce156e8a54ae2faa394eadf0d80945ae1121e567f4b3d30ed26ede564437fd3"
+  },
+  {
+    "note": "Обслуживание — восстановление",
+    "project": "basework",
+    "file": "deploy/restore_runtime.py",
+    "line": 89,
+    "anchor": "old_sessions_and_trust_fenced",
+    "sha256": "511f0b8761427c13f4f4a1b4b6d0d24188e1168d1ef9707e0b0ac3d0b11dd0f5"
+  },
+  {
+    "note": "Обслуживание — TLS и мониторинг",
+    "project": "basework",
+    "file": "deploy/renew_internal_tls.py",
+    "line": 65,
+    "anchor": "timedelta(days=120)",
+    "sha256": "87604ea865a9f7547b35532dd099971e6a02003ad8b0b6fbe83b6bc2c9fdf758"
+  },
+  {
+    "note": "Обслуживание — TLS и мониторинг",
+    "project": "basework",
+    "file": "deploy/renew_internal_tls.py",
+    "line": 72,
+    "anchor": "timedelta(days=30)",
+    "sha256": "87604ea865a9f7547b35532dd099971e6a02003ad8b0b6fbe83b6bc2c9fdf758"
+  }
+]

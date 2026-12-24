@@ -1,0 +1,114 @@
+[
+  {
+    "note": "Источник — паспорт Потока",
+    "original": "/Users/ofis_bm1/Downloads/09-fbs-app.md",
+    "snapshot": "90 Источники/Документы/01-09-fbs-app.txt",
+    "sha256": "26c30a9ea292254c8fa51ef9ead4fc37cb3fa60c9d17cf8be4f4178d8a010a89",
+    "bytes": 19141
+  },
+  {
+    "note": "Источник — паспорт BaseWork",
+    "original": "/Users/ofis_bm1/Downloads/01-basework-platform.md",
+    "snapshot": "90 Источники/Документы/02-01-basework-platform.txt",
+    "sha256": "629df124f853d1ec644834ed7e2cf4844d2639a02f7c0bdc507491ed74d42529",
+    "bytes": 22205
+  },
+  {
+    "note": "Источник — Поток README",
+    "original": "/Users/ofis_bm1/Downloads/fbs-app/README.md",
+    "snapshot": "90 Источники/Документы/03-README.txt",
+    "sha256": "62bebd0c2e6797aab24f2f78dd3efcd0cc4cc1755f1356b4867af4efe27cfa70",
+    "bytes": 6867
+  },
+  {
+    "note": "Источник — Поток backup",
+    "original": "/Users/ofis_bm1/Downloads/fbs-app/deploy/backup.md",
+    "snapshot": "90 Источники/Документы/04-backup.txt",
+    "sha256": "9031587e6e8ade85a3428b65c1dc075698da5cfc28e54db453af33a9c063eeb5",
+    "bytes": 11484
+  },
+  {
+    "note": "Источник — Поток architecture-and-api",
+    "original": "/Users/ofis_bm1/Downloads/fbs-app/docs/architecture-and-api.md",
+    "snapshot": "90 Источники/Документы/05-architecture-and-api.txt",
+    "sha256": "ae5adff9ab7e98506d109540538006c09b26f88927ed7af59d4e8139f96d7a61",
+    "bytes": 39769
+  },
+  {
+    "note": "Источник — Поток full-operations",
+    "original": "/Users/ofis_bm1/Downloads/fbs-app/docs/full-operations.md",
+    "snapshot": "90 Источники/Документы/06-full-operations.txt",
+    "sha256": "2488f5d8aa66a7db89d37a93e5cd69cce634cde2740e746b7e220d995d3c5672",
+    "bytes": 11109
+  },
+  {
+    "note": "Источник — Поток inventory-product",
+    "original": "/Users/ofis_bm1/Downloads/fbs-app/docs/inventory-product.md",
+    "snapshot": "90 Источники/Документы/07-inventory-product.txt",
+    "sha256": "1c3d40ca3ccd538b02d495fd0a032466f7a0f6890ce4a9ab3d84bf0cfe583e69",
+    "bytes": 6563
+  },
+  {
+    "note": "Источник — Поток new-order-admission",
+    "original": "/Users/ofis_bm1/Downloads/fbs-app/docs/new-order-admission.md",
+    "snapshot": "90 Источники/Документы/08-new-order-admission.txt",
+    "sha256": "df7f3db863e332abcb4f0e74dfb5a8fc1e5edef95c9421d2c05de7be4f14faab",
+    "bytes": 12861
+  },
+  {
+    "note": "Источник — Поток new-order-runtime-v2",
+    "original": "/Users/ofis_bm1/Downloads/fbs-app/docs/new-order-runtime-v2.md",
+    "snapshot": "90 Источники/Документы/09-new-order-runtime-v2.txt",
+    "sha256": "2fe7c0a30e47edd7439e5355921d4006398b0c55e8f0e79eeffcf5d6d9f23efd",
+    "bytes": 15379
+  },
+  {
+    "note": "Источник — Поток ozon-batches",
+    "original": "/Users/ofis_bm1/Downloads/fbs-app/docs/ozon-batches.md",
+    "snapshot": "90 Источники/Документы/10-ozon-batches.txt",
+    "sha256": "b24ed90fa2f877b08e9d0ed45d73e34de828e25d6b3198b3dceca9e6957250f1",
+    "bytes": 15230
+  },
+  {
+    "note": "Источник — Поток ozon-labels README",
+    "original": "/Users/ofis_bm1/Downloads/fbs-app/test-support/ozon-labels/README.md",
+    "snapshot": "90 Источники/Документы/11-README.txt",
+    "sha256": "a0d1b7dcac27739b5c4badcc1b2ac0cdfe2c3539fda69745752321f1b1c8278c",
+    "bytes": 3222
+  },
+  {
+    "note": "Источник — BaseWork BLOGGERS_WORKER_CONTRACT",
+    "original": "/Users/ofis_bm1/Downloads/basework-platform/BLOGGERS_WORKER_CONTRACT.md",
+    "snapshot": "90 Источники/Документы/12-BLOGGERS_WORKER_CONTRACT.txt",
+    "sha256": "fb746de2493010ffba8dbdeb7e7d73f1c97bb66b5b276827f8cefda8ee2b67d1",
+    "bytes": 12421
+  },
+  {
+    "note": "Источник — BaseWork DEPENDENCIES",
+    "original": "/Users/ofis_bm1/Downloads/basework-platform/DEPENDENCIES.md",
+    "snapshot": "90 Источники/Документы/13-DEPENDENCIES.txt",
+    "sha256": "6d93f3f2d8960d4349ab3d30373f4ef4f6fcc9b995a7d5e7bafcd9175f19b144",
+    "bytes": 5624
+  },
+  {
+    "note": "Источник — BaseWork PRODUCTION",
+    "original": "/Users/ofis_bm1/Downloads/basework-platform/PRODUCTION.md",
+    "snapshot": "90 Источники/Документы/14-PRODUCTION.txt",
+    "sha256": "03427671071a3faccd6161ebac48cd4f83223ee30dfbb6802faccdfe391e98d3",
+    "bytes": 2598
+  },
+  {
+    "note": "Источник — BaseWork README",
+    "original": "/Users/ofis_bm1/Downloads/basework-platform/README.md",
+    "snapshot": "90 Источники/Документы/15-README.txt",
+    "sha256": "859833674fc1fcea5e7d6fd37690dc53be21442f72a0a78348d23dba3d541229",
+    "bytes": 12145
+  },
+  {
+    "note": "Источник — BaseWork START_HERE",
+    "original": "/Users/ofis_bm1/Downloads/basework-platform/START_HERE.md",
+    "snapshot": "90 Источники/Документы/16-START_HERE.txt",
+    "sha256": "a8f6125f224ec46d006b384616bf630244be772d694763f23b2a7783417ec318",
+    "bytes": 10313
+  }
+]

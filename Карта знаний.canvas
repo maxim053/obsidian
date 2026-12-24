@@ -1,0 +1,29 @@
+{
+	"nodes":[
+		{"id":"n0","type":"file","file":"00 Навигация/Начать здесь.md","x":0,"y":0,"width":500,"height":280,"color":"1"},
+		{"id":"n1","type":"file","file":"00 Навигация/Маршрут изучения с нуля.md","x":-650,"y":0,"width":500,"height":280,"color":"2"},
+		{"id":"n2","type":"file","file":"10 Основы/Основы — карта понятий.md","x":650,"y":0,"width":500,"height":280,"color":"3"},
+		{"id":"n3","type":"file","file":"20 Поток/Поток — обзор.md","x":-650,"y":400,"width":500,"height":280,"color":"4"},
+		{"id":"n4","type":"file","file":"30 BaseWork/BaseWork — обзор.md","x":650,"y":400,"width":500,"height":280,"color":"5"},
+		{"id":"n5","type":"file","file":"40 Диагностика/Навигатор неполадок.md","x":0,"y":800,"width":500,"height":280,"color":"6"},
+		{"id":"n6","type":"file","file":"50 Обслуживание/Обслуживание — порядок действий.md","x":-650,"y":1200,"width":500,"height":280,"color":"1"},
+		{"id":"n7","type":"file","file":"00 Навигация/Источники и достоверность.md","x":650,"y":1200,"width":500,"height":280,"color":"2"},
+		{"id":"n8","type":"file","file":"00 Навигация/Расхождения и открытые вопросы.md","x":0,"y":1600,"width":500,"height":280,"color":"3"},
+		{"id":"n9","type":"file","file":"00 Навигация/Каталог исходной документации.md","x":650,"y":1600,"width":500,"height":280,"color":"4"}
+	],
+	"edges":[
+		{"id":"e0","fromNode":"n0","fromSide":"bottom","toNode":"n1","toSide":"top"},
+		{"id":"e1","fromNode":"n0","fromSide":"bottom","toNode":"n2","toSide":"top"},
+		{"id":"e2","fromNode":"n1","fromSide":"bottom","toNode":"n3","toSide":"top"},
+		{"id":"e3","fromNode":"n1","fromSide":"bottom","toNode":"n4","toSide":"top"},
+		{"id":"e4","fromNode":"n2","fromSide":"bottom","toNode":"n3","toSide":"top"},
+		{"id":"e5","fromNode":"n2","fromSide":"bottom","toNode":"n4","toSide":"top"},
+		{"id":"e6","fromNode":"n3","fromSide":"bottom","toNode":"n5","toSide":"top"},
+		{"id":"e7","fromNode":"n4","fromSide":"bottom","toNode":"n5","toSide":"top"},
+		{"id":"e8","fromNode":"n5","fromSide":"bottom","toNode":"n6","toSide":"top"},
+		{"id":"e9","fromNode":"n6","fromSide":"bottom","toNode":"n7","toSide":"top"},
+		{"id":"e10","fromNode":"n7","fromSide":"bottom","toNode":"n8","toSide":"top"},
+		{"id":"e11","fromNode":"n7","fromSide":"bottom","toNode":"n9","toSide":"top"},
+		{"id":"e12","fromNode":"n0","fromSide":"bottom","toNode":"n7","toSide":"top"}
+	]
+}

@@ -1,0 +1,225 @@
+{
+  "main": {
+    "id": "7023ebb74368b089",
+    "type": "split",
+    "children": [
+      {
+        "id": "1743b0ff2dea45d7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6375a435b7b0a41b",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Граф"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "984bfdeb97f53359",
+    "type": "split",
+    "children": [
+      {
+        "id": "589185831bea11f4",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "1d894aa8ae4aeb15",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Файловый менеджер"
+            }
+          },
+          {
+            "id": "f620a5a843b11aac",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "byRelevance"
+              },
+              "icon": "lucide-search",
+              "title": "Поиск"
+            }
+          },
+          {
+            "id": "d3d11d97930ffd8e",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Закладки"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "right": {
+    "id": "8cc863e94ce015ff",
+    "type": "split",
+    "children": [
+      {
+        "id": "3fb5118c459bde57",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ec2b8710db2248ae",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Обратные ссылки"
+            }
+          },
+          {
+            "id": "b9766b8bc35f2b1c",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Исходящие ссылки"
+            }
+          },
+          {
+            "id": "2e6f10094ab1cd74",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Теги"
+            }
+          },
+          {
+            "id": "5a20ce6fecd4d8d1",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Все свойства"
+            }
+          },
+          {
+            "id": "e88d75cd20923c37",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Структура"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Меню быстрого перехода": false,
+      "graph:Граф": false,
+      "canvas:Создать новый холст": false,
+      "daily-notes:Сегодняшняя заметка": false,
+      "templates:Вставить шаблон": false,
+      "command-palette:Открыть палитру команд": false,
+      "bases:Создать новую базу": false
+    }
+  },
+  "active": "6375a435b7b0a41b",
+  "lastOpenFiles": [
+    "00 Навигация/Маршрут изучения с нуля.md",
+    "20 Поток/Поток — путь заказа Ozon.md",
+    "20 Поток/Поток — путь заказа WB.md",
+    "20 Поток/Поток — обзор.md",
+    "10 Основы/Код настройки и данные.md",
+    "10 Основы/Базы данных и транзакции.md",
+    "10 Основы/Приложение — интерфейс сервер и данные.md",
+    "10 Основы/HTTP и API.md",
+    "40 Диагностика/Навигатор неполадок.md",
+    "40 Диагностика/Карточка инцидента.md",
+    "90 Источники/Источник — BaseWork PRODUCTION.md",
+    "00 Навигация/Каталог исходной документации.md",
+    "Карта знаний.canvas",
+    "00 Навигация/Граф знаний.md",
+    "90 Источники/validation.json",
+    "90 Источники/source-manifest.json",
+    "90 Источники/evidence.json",
+    "00 Навигация/Дополнительные материалы и карта снимка.md",
+    "90 Источники/Код/fbs/docs/returns-drive-apps-script.gs.txt",
+    "90 Источники/Код/fbs/docs/receiving-sheet-apps-script.gs.txt",
+    "90 Источники/Источник — BaseWork START_HERE.md",
+    "90 Источники/Источник — BaseWork README.md",
+    "90 Источники/Источник — BaseWork DEPENDENCIES.md",
+    "90 Источники/Источник — BaseWork BLOGGERS_WORKER_CONTRACT.md",
+    "90 Источники/Источник — Поток ozon-labels README.md",
+    "90 Источники/Источник — Поток ozon-batches.md",
+    "90 Источники/Источник — Поток new-order-runtime-v2.md",
+    "90 Источники/Источник — Поток new-order-admission.md",
+    "90 Источники/Источник — Поток inventory-product.md",
+    "90 Источники/Источник — Поток full-operations.md",
+    "90 Источники/Источник — Поток architecture-and-api.md",
+    "90 Источники/Источник — Поток backup.md",
+    "90 Источники/Документы/16-START_HERE.txt",
+    "90 Источники/Документы/15-README.txt",
+    "90 Источники/Документы/14-PRODUCTION.txt",
+    "90 Источники/Документы/13-DEPENDENCIES.txt",
+    "90 Источники/Документы/12-BLOGGERS_WORKER_CONTRACT.txt"
+  ]
+}

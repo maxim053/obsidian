@@ -1,0 +1,13 @@
+{
+  "notes": 96,
+  "connected_notes": 96,
+  "directed_links": 430,
+  "broken_links": 0,
+  "local_file_links": 153,
+  "source_evidence_links": 132,
+  "original_documents": 16,
+  "canvas_nodes": 10,
+  "canvas_edges": 13,
+  "application_tests_run": false,
+  "production_accessed": false
+}

@@ -1,0 +1,90 @@
+{
+  "name": "fbs",
+  "services": {
+    "fbs": {
+      "image": "${FBS_IMAGE:?Укажите проверенный образ текущей ревизии Git}",
+      "pull_policy": "never",
+      "restart": "unless-stopped",
+      "mem_limit": "512m",
+      "cpus": 0.75,
+      "pids_limit": 192,
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "10m",
+          "max-file": "3"
+        }
+      },
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "networks": [
+        "fbs",
+        "fbs-egress"
+      ],
+      "container_name": "closed-fbs",
+      "user": "0:0",
+      "read_only": true,
+      "working_dir": "/app",
+      "environment": {
+        "FBS_ACTIVATION_FILE": "/run/secrets/fbs-activation.json",
+        "FBS_WORKERS_ENABLED": "0",
+        "WB_WRITE": "0",
+        "OZON_WRITE": "0",
+        "MS_WRITE": "0"
+      },
+      "tmpfs": [
+        "/tmp:size=32m",
+        "/run/fbs-private:uid=1000,gid=1000,mode=0700,size=8m"
+      ],
+      "volumes": [
+        "/etc/fbs-secrets/current/fbs-base.json:/run/secrets/fbs-base.json:ro",
+        "/etc/fbs-secrets/current/fbs-integrations.json:/run/secrets/fbs-integrations.json:ro",
+        "/etc/fbs-secrets/current/fbs-activation.json:/run/secrets/fbs-activation.json:ro",
+        "/etc/fbs-secrets/current/fbs-known-old-ozon.json:/run/secrets/fbs-known-old-ozon.json:ro",
+        "fbs-data:/data",
+        "/srv/projects/fbs-app/data/admission-state:/admission-state"
+      ],
+      "command": [
+        "node",
+        "/closed/fbs-runtime.mjs"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "node",
+          "-e",
+          "const{statfsSync}=require('fs');const s=statfsSync('/data');if(s.bfree/s.blocks<0.05)process.exit(1);fetch('http://127.0.0.1:8443/health/ready',{signal:AbortSignal.timeout(5000)}).then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+        ],
+        "interval": "30s",
+        "timeout": "10s",
+        "retries": 3,
+        "start_period": "30s"
+      },
+      "cap_drop": [
+        "ALL"
+      ],
+      "cap_add": [
+        "SETUID",
+        "SETGID"
+      ],
+      "stop_grace_period": "150s"
+    }
+  },
+  "networks": {
+    "fbs": {
+      "external": true,
+      "name": "platform-fbs"
+    },
+    "fbs-egress": {
+      "external": true,
+      "name": "fbs-egress"
+    }
+  },
+  "volumes": {
+    "fbs-data": {
+      "external": true,
+      "name": "fbs-data"
+    }
+  }
+}
