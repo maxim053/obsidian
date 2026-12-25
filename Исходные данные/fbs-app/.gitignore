@@ -1,0 +1,10 @@
+.env
+cert/
+data/
+/output/
+.DS_Store
+__pycache__/
+*.pyc
+.playwright-mcp/
+.playwright-cli/
+.claude/settings.local.json

@@ -1,0 +1,10 @@
+[Unit]
+Description=Ежедневная проверка сертификатов BaseWork в 04:00 МСК
+
+[Timer]
+OnCalendar=*-*-* 01:00:00 UTC
+Persistent=true
+Unit=basework-internal-tls.service
+
+[Install]
+WantedBy=timers.target

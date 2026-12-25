@@ -1,0 +1,19 @@
+{
+  "id": "loads",
+  "title": "Загрузки",
+  "ui_origin": "https://loads.basework.example.internal",
+  "embed_path": "/embed/",
+  "backend_origin": "https://loads.basework.example.internal",
+  "contract_major": 1,
+  "capabilities": ["registry.v1", "handoff.v1", "permissions.v1", "identity.v1", "embed.v1", "draft.v1"],
+  "ui_release": "1.0.0",
+  "schema_version": "1.0.0",
+  "theme_version": "1.0.0",
+  "actions": ["open", "read", "repair"],
+  "delegable_actions": ["open", "read", "repair"],
+  "resource_types": [],
+  "roles": [
+    {"code": "operator", "name": "Оператор загрузок", "actions": ["open", "read", "repair"], "delegable": true}
+  ],
+  "routes": ["/overview"]
+}

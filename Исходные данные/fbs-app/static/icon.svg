@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-labelledby="title">
+  <title id="title">Поток</title>
+  <rect width="192" height="192" rx="42" fill="#7c3aed"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m48 68 48-27 48 27-48 27-48-27v55l48 28 19-11"/>
+    <path d="M96 95v56M144 68v17M72 55l48 27"/>
+  </g>
+  <path d="M119 112h42m-14-14 14 14-14 14" fill="none" stroke="#a7f3d0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

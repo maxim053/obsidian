@@ -1,0 +1,99 @@
+# Приложение на сервере, где уже живёт соседний сервис аналитики (Airflow + две базы).
+# Запускается своим compose, а не добавляется в чужой: у соседа свой цикл жизни,
+# и «docker compose down» в его каталоге не должен ронять смену на складе.
+#
+#   cd /opt/fbs-app/deploy && docker compose up -d
+#
+# Сеть отдельная. В airflow_network живут обе базы аналитики — приложению там делать нечего,
+# а один прокинутый туда контейнер это прямой доступ к продажам.
+
+# Имя проекта задаём явно. Иначе compose берёт его от каталога («deploy»), и тома называются
+# deploy_fbs_data — непонятно чьи, а под таким именем их легко снести чужой командой.
+name: fbs-app
+
+# У json-file ротации нет по умолчанию вовсе: лог растёт, пока не кончится диск, а на этой
+# машине рядом живёт аналитика — прецедент есть, лог одного её контейнера дорос до 231 МБ.
+# Секцией в compose, а не файлом в /etc/docker: правки там закрыты политикой, да и демон
+# пришлось бы перезапускать — вместе со всеми соседями.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "50m"
+    max-file: "3"
+
+services:
+  fbs:
+    image: node:24-slim
+    container_name: fbs_app
+    restart: always
+    working_dir: /app
+    command: node server.mjs
+    environment:
+      # Сервер живёт в UTC. msTime для МойСклада переводит в МСК сам, а вот имя новой поставки
+      # берётся из локального времени: без этой строки заведённая в 01:30 МСК поставка назовётся
+      # вчерашним числом, и склад не найдёт её отгрузку по имени.
+      TZ: Europe/Moscow
+      DATA_DIR: /data
+      # Слушаем весь контейнер: снаружи к нему всё равно не подойти, порт наружу не проброшен,
+      # ходит только Caddy по внутренней сети.
+      HOST: 0.0.0.0
+      PORT: 8443
+      # Порт наружу не проброшен, ходит только Caddy — значит X-Forwarded-For сюда ставит он,
+      # и адрес клиента можно брать оттуда. Без флага все запросы выглядели бы как один адрес
+      # контейнера Caddy, и пауза после пяти неверных паролей запирала бы вход всей смене.
+      TRUST_PROXY: "1"
+    env_file:
+      # Свой файл, не общий с аналитикой: у токенов разные права и разная судьба при ротации.
+      - ../.env
+    volumes:
+      # Код только на чтение: приложение пишет исключительно в /data.
+      - ..:/app:ro
+      - fbs_data:/data
+    networks: [ fbs_net ]
+    # Соседний Airflow тянет отчёты WB пачками и умеет занять всю машину. Ограничение
+    # не столько для нас, сколько ради того, чтобы мы сами не мешали ему в ответ.
+    mem_limit: 512m
+    cpus: 1.0
+    logging: *logging
+    # curl и wget в node:24-slim не завезли, зато есть сам node. Проверяем не «процесс запущен»
+    # (это и так делает restart: always), а что рабочая БД и журналы читаются, и на диске осталось
+    # место: про полный диск смена узнаёт последней — по отметкам, которые не записались.
+    # Путь публичный (PUBLIC в server.mjs), поэтому вход не нужен и внешние API не задеваются.
+    healthcheck:
+      test: ["CMD", "node", "-e", "const{statfsSync}=require('fs');const s=statfsSync('/data');if(s.bfree/s.blocks<0.05)process.exit(1);fetch('http://127.0.0.1:8443/health/ready',{signal:AbortSignal.timeout(5000)}).then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      # Раз в минуту, а не чаще: каждый запуск — отдельный процесс node внутри лимита в 512 МБ.
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: fbs_caddy
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data      # сертификаты Let's Encrypt — их нельзя терять при пересоздании
+      - caddy_config:/config
+    networks: [ fbs_net ]
+    depends_on: [ fbs ]
+    logging: *logging
+    # Снаружи Caddy себя не проверит: :80 отдаёт редирект на https, а TLS на 127.0.0.1
+    # отбивается — сертификат выписан на sslip-имя. Остаётся его admin API на 2019.
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+
+networks:
+  fbs_net:
+    driver: bridge
+
+volumes:
+  fbs_data:      # fbs.db — единственное невосстановимое, что тут есть
+  caddy_data:
+  caddy_config:

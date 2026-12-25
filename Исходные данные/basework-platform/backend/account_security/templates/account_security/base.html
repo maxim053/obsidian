@@ -1,0 +1,134 @@
+{% load workspace %}{% workspace_assets as workspace %}<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <meta name="theme-color" content="#1b1d20">
+  <link rel="icon" type="image/svg+xml" href="/basework-icon.svg">
+  <title>{% block title %}Защита аккаунта{% endblock %} — BaseWork</title>
+  <script>
+    (() => {
+      const key = 'basework.theme.v1';
+      const media = matchMedia('(prefers-color-scheme: dark)');
+      const apply = () => {
+        let preference = 'dark';
+        try {
+          const value = localStorage.getItem(key);
+          if (value === 'light' || value === 'dark' || value === 'system') preference = value;
+        } catch { /* Без хранилища используем ту же тему, что и рабочий стол. */ }
+        const theme = preference === 'system' ? (media.matches ? 'dark' : 'light') : preference;
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1b1d20' : '#f3f4f3';
+      };
+      apply();
+      media.addEventListener('change', apply);
+      addEventListener('storage', event => { if (event.key === key || event.key === null) apply(); });
+    })();
+  </script>
+  {% if workspace.enabled %}
+    {% for href in workspace.styles %}<link rel="stylesheet" href="{{ href }}">{% endfor %}
+    {% for src in workspace.scripts %}<script type="module" src="{{ src }}"></script>{% endfor %}
+  {% else %}
+  <style>
+    @font-face { font-family: 'Golos Text'; src: url('/fonts/golos-text.ttf') format('truetype'); font-weight: 400 900; font-display: swap; }
+    :root { font: 14px/1.5 'Golos Text', 'Segoe UI', Arial, sans-serif; color-scheme: light; --canvas: #f3f4f3; --surface: #fff; --subtle: #e9ecec; --text: #1d252b; --muted: #505e67; --line: #cdd4d6; --accent: #09608f; --error: #9a2925; }
+    :root[data-theme='dark'] { color-scheme: dark; --canvas: #1b1d20; --surface: #24272b; --subtle: #303439; --text: #f4f5f5; --muted: #aeb7be; --line: #363a3f; --accent: #85d2ff; --error: #ffb4ab; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--text); background: var(--canvas); }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    button, input, select, textarea { font: inherit; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; min-height: 64px; padding: 10px 26px; background: var(--surface); border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 25px; font-weight: 600; letter-spacing: -1px; color: var(--text); text-decoration: none; }
+    .brand-mark { display: flex; align-items: center; gap: 3px; width: 21px; height: 25px; }
+    .brand-mark i { width: 5px; height: 20px; border-radius: 1px; background: var(--accent); transform: skewY(-20deg); }
+    .brand-mark i:nth-child(2) { height: 15px; }
+    .brand-mark i:nth-child(3) { height: 10px; }
+    main { width: min(100%, 1080px); margin: 0 auto; padding: 32px; }
+    main.narrow { max-width: 520px; }
+    h1 { margin: 0 0 10px; font-size: 30px; font-weight: 600; line-height: 1.2; letter-spacing: -.45px; }
+    h2 { margin: 0 0 12px; font-size: 17px; }
+    p { margin: 0 0 16px; }
+    .intro, .muted, .helptext { color: var(--muted); }
+    .intro { margin-bottom: 24px; }
+    .section { padding: 24px; margin-top: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+    .section > :last-child { margin-bottom: 0; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .button, button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--text); font: inherit; text-decoration: none; text-align: center; cursor: pointer; }
+    .button:hover, button:hover { background: var(--subtle); }
+    button:disabled { opacity: .65; cursor: wait; }
+    .primary { border-color: var(--accent); }
+    .records { list-style: none; margin: 0; padding: 0; }
+    .record { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .record:first-child { padding-top: 0; border-top: 0; }
+    .record:last-child { padding-bottom: 0; }
+    .record p { margin: 4px 0 0; color: var(--muted); }
+    .record form { flex-shrink: 0; }
+    .field { margin-bottom: 18px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; }
+    input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--text); }
+    input[type=checkbox], input[type=radio] { accent-color: var(--accent); }
+    .checkbox label { display: inline; font-weight: 400; }
+    .checkbox input { margin-right: 8px; }
+    .errorlist { list-style: none; padding: 0; margin: 6px 0 14px; color: var(--error); }
+    .helptext { display: block; margin-top: 6px; font-size: 13px; }
+    .back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; }
+    .codes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; list-style: none; }
+    code { overflow-wrap: anywhere; }
+    .qr { display: block; max-width: 100%; height: auto; margin-bottom: 20px; background: white; padding: 12px; }
+    .action-hint { margin-top: 16px; color: var(--muted); }
+    #action-status { margin-top: 16px; color: var(--muted); }
+    #action-status:empty { margin: 0; }
+    @media (max-width: 600px) { .topbar { padding: 8px 16px; } main { padding: 24px 16px; } h1 { font-size: 27px; } .section { padding: 20px 16px; } .record { align-items: flex-start; flex-direction: column; } }
+    @media (forced-colors: active) { .brand-mark i { background: CanvasText; } }
+  </style>
+  {% include "account_security/public_styles.html" %}
+  {% endif %}
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  {% if workspace.enabled %}<div id="root"></div><noscript>Для рабочего интерфейса BaseWork включите JavaScript.</noscript>{% endif %}
+  {% block header %}
+  {% if not workspace.enabled %}
+  <button type="button" class="login-theme" id="login-theme" aria-label="Сменить тему оформления"><span aria-hidden="true">◐</span><span id="login-theme-label">Тема оформления</span></button>
+{% endif %}
+  {% endblock %}
+  <main class="{% if workspace.enabled %}account-page {% else %}login-page {% endif %}{% block width %}{% endblock %}"{% if workspace.enabled %} id="account-page" data-workspace-user="{{ workspace.user_id }}" data-workspace-kind="{{ workspace.kind }}" hidden{% endif %}>
+    {% if not workspace.enabled %}<section class="login-card"><div class="login-brand"><img src="/basework-icon.svg" width="40" height="40" alt=""><span translate="no">BaseWork</span></div>{% endif %}
+    {% block content %}{% endblock %}
+    {% if not workspace.enabled %}</section>{% endif %}
+  </main>
+  {% block scripts %}{% endblock %}
+  {% if not workspace.enabled %}
+  <script>
+    (() => {
+      const button = document.getElementById('login-theme');
+      const label = document.getElementById('login-theme-label');
+      const refresh = () => {
+        const dark = document.documentElement.dataset.theme === 'dark';
+        label.textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+        button.setAttribute('aria-label', label.textContent);
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#1b1d20' : '#f3f4f3';
+      };
+      button.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('basework.theme.v1', next); } catch { /* Тема доступна и без сохранения настройки. */ }
+        refresh();
+      });
+      refresh();
+    })();
+  </script>
+{% endif %}
+  <script>
+    (() => {
+      const error = document.querySelector('main [aria-invalid="true"], main [role="alert"]');
+      if (error) {
+        if (!error.matches('input, select, textarea')) error.tabIndex = -1;
+        error.focus();
+      }
+    })();
+  </script>
+</body>
+</html>

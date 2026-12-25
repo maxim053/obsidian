@@ -1,0 +1,16 @@
+.venv/
+node_modules/
+runtime/
+backups/
+.change-backups/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+.env
+.env.*
+dist/
+coverage/
+private/
+config.json
+data.json

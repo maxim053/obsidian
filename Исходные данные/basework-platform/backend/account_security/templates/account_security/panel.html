@@ -1,0 +1,62 @@
+{% extends "account_security/base.html" %}
+{% load tz %}
+{% block width %}wide{% endblock %}
+{% block content %}
+<div class="account-page-heading"><div><h1>Защита аккаунта</h1><p class="intro">Вход, активные сессии и доверенные устройства.</p></div><a class="button quiet" href="/basework/profile">Вернуться в профиль</a></div>
+<div class="account-tabs" role="tablist" aria-label="Защита аккаунта" data-account-tabs hidden>
+<button id="tab-signin" role="tab" aria-controls="pane-signin" data-account-tab="signin">Вход и защита</button><button id="tab-sessions" role="tab" aria-controls="pane-sessions" data-account-tab="sessions">Сессии <span class="tab-count">{{ sessions|length }}</span></button><button id="tab-devices" role="tab" aria-controls="pane-devices" data-account-tab="devices">Устройства <span class="tab-count">{{ devices|length }}</span></button>
+</div>
+<div id="pane-signin" role="tabpanel" aria-labelledby="tab-signin" data-account-pane="signin" tabindex="0">
+<section class="section settings-rows" aria-label="Способы входа">
+<div class="setting-row"><div><h2>Пароль</h2><p class="muted">Для входа в BaseWork и подтверждения изменений.</p></div><a class="button" href="/auth/security/password/">Сменить пароль</a></div>
+<div class="setting-row"><div><h2>Двухфакторная защита <span class="state-label">{% if mfa_enabled %}Подключена{% else %}Не подключена{% endif %}</span></h2><p class="muted">Одноразовые коды из приложения (TOTP).{% if mfa_required %} Обязательна для главного администратора.{% endif %}</p></div><div class="actions"><a class="button{% if not mfa_enabled %} primary{% endif %}" href="/auth/mfa/setup/">{% if mfa_enabled %}Заменить TOTP{% else %}Подключить TOTP{% endif %}</a>{% if mfa_enabled and not mfa_required %}<form method="post" action="/auth/security/disable/" data-security-action="refresh">{% csrf_token %}<button class="danger" type="submit">Отключить TOTP</button></form>{% endif %}</div></div>
+<div class="setting-row"><div><h2>Подтверждение личности</h2><p class="muted">Может потребоваться перед сменой пароля или отзывом доступа.</p></div><a class="button quiet" href="/auth/security/confirm/">Подтвердить личность</a></div>
+</section>
+</div>
+{% timezone "Europe/Moscow" %}
+<div id="pane-sessions" role="tabpanel" aria-labelledby="tab-sessions" data-account-pane="sessions" tabindex="0">
+<section class="section" aria-labelledby="sessions-title"><h2 id="sessions-title">Активные сессии</h2><p class="muted">Завершите незнакомую сессию, чтобы прекратить доступ с этого входа.</p><ul class="records">
+{% for session in sessions %}<li class="record"><div><strong>{% if session.id == current_session_id %}Эта сессия{% else %}Другая сессия{% endif %}</strong><p>Вход: {{ session.created_at|date:"d.m.Y H:i" }} МСК<br>Действует до {{ session.expires_at|date:"d.m.Y H:i" }} МСК</p></div><form method="post" action="{% url 'account_security:revoke-session' session.id %}" data-security-action="{% if session.id == current_session_id %}login{% else %}refresh{% endif %}">{% csrf_token %}<button class="quiet" type="submit">{% if session.id == current_session_id %}Завершить эту сессию{% else %}Отозвать сессию{% endif %}</button></form></li>{% empty %}<li class="empty-state">Активных сессий нет.</li>{% endfor %}</ul>
+<div class="settings-divider"></div><div class="setting-row logout-row"><div><h2>Выход из аккаунта</h2><p class="muted">При выходе везде также отзывается доверие устройств.</p></div><div class="actions"><form method="post" action="/auth/logout" data-security-action="login">{% csrf_token %}<button type="submit">Выйти здесь</button></form><form method="post" action="/auth/security/logout-all/" data-security-action="login">{% csrf_token %}<button class="danger" type="submit">Выйти везде и забыть устройства</button></form></div></div></section>
+</div>
+<div id="pane-devices" role="tabpanel" aria-labelledby="tab-devices" data-account-pane="devices" tabindex="0">
+<section class="section" aria-labelledby="devices-title"><h2 id="devices-title">Доверенные устройства</h2><p class="muted">На этих устройствах второй фактор не запрашивается при каждом входе.</p><ul class="records">
+{% for device in devices %}<li class="record"><div><strong>Устройство от {{ device.created_at|date:"d.m.Y H:i" }} МСК</strong><p>Доверие действует до {{ device.expires_at|date:"d.m.Y H:i" }} МСК</p></div><form method="post" action="{% url 'account_security:revoke-device' device.id %}" data-security-action="refresh">{% csrf_token %}<button class="quiet" type="submit">Отозвать доверие</button></form></li>{% empty %}<li class="empty-state">Доверенных устройств нет. Устройство появится здесь после входа с запоминанием.</li>{% endfor %}</ul></section>
+</div>
+{% endtimezone %}
+<p id="action-status" role="status" aria-live="polite" tabindex="-1"></p>
+{% endblock %}
+{% block scripts %}
+<script>
+  let pending = false;
+  document.querySelectorAll('form[data-security-action]').forEach(form => {
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (pending) return;
+      pending = true;
+      const status = document.getElementById('action-status');
+      const buttons = document.querySelectorAll('form[data-security-action] button');
+      buttons.forEach(button => { button.disabled = true; });
+      status.textContent = 'Выполняем действие…';
+      try {
+        const response = await fetch(form.action, { method: 'POST', credentials: 'same-origin', redirect: 'error', body: new URLSearchParams(new FormData(form)), signal: AbortSignal.timeout(15000) });
+        if (!response.ok) {
+          status.textContent = response.status === 403 ? 'Действие не разрешено. Подтвердите личность и повторите попытку.' : response.status === 429 ? 'Слишком много попыток. Повторите позже.' : 'Сервер не подтвердил действие. Обновите страницу и проверьте состояние.';
+          status.focus();
+          return;
+        }
+        const result = await response.json();
+        if (result.status !== 'ok') throw new Error();
+        if (form.dataset.securityAction === 'login') location.assign('/auth/basework/login');
+        else location.reload();
+      } catch {
+        status.textContent = 'Не удалось подтвердить результат. Обновите страницу и проверьте состояние перед повторной попыткой.';
+        status.focus();
+      } finally {
+        pending = false;
+        buttons.forEach(button => { button.disabled = false; });
+      }
+    });
+  });
+</script>
+{% endblock %}

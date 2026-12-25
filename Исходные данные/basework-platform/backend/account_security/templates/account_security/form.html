@@ -1,0 +1,14 @@
+{% extends "account_security/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block width %}narrow{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<section class="section">
+  <form method="post">
+    {% csrf_token %}
+    {% include "account_security/form_fields.html" %}
+    <button class="primary" type="submit">{{ submit_label|default:"Подтвердить" }}</button>
+  </form>
+</section>
+{% if workspace.enabled %}<a class="back" href="/auth/security/">К защите аккаунта</a>{% else %}<a class="back" href="/auth/basework/login">Вернуться ко входу</a>{% endif %}
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "account_security/base.html" %}
+{% block width %}narrow{% endblock %}
+{% block content %}
+<h1>Защита аккаунта</h1>
+<section class="section">
+{% if wizard.steps.current == 'welcome' %}<p>Подключение или замена TOTP. Подготовьте приложение-аутентификатор. Старый фактор действует до подтверждения нового.</p>{% endif %}
+{% if wizard.steps.current == 'generator' %}<p>Отсканируйте QR в приложении-аутентификаторе и подтвердите его кодом.</p><img class="qr" src="{{ QR_URL }}" width="260" height="260" alt="QR для подключения двухфакторной защиты">{% endif %}
+<form method="post">{% csrf_token %}{{ wizard.management_form }}{% include "account_security/form_fields.html" with form=wizard.form %}<button class="primary" type="submit">Продолжить</button></form>
+<p><a class="back" href="/auth/mfa/recovery/">Использовать восстановительный код</a></p>
+<form method="post" action="/auth/logout">{% csrf_token %}<button type="submit">Выйти</button></form>
+</section>
+{% if workspace.enabled %}<a class="back" href="/basework/profile">Вернуться в профиль</a>{% endif %}
+{% endblock %}

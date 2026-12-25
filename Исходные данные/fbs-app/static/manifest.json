@@ -1,0 +1,11 @@
+{
+  "name": "Поток — сборка заказов",
+  "short_name": "Поток",
+  "description": "От заказа до отгрузки. Сборка заказов Wildberries и Ozon.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111827",
+  "theme_color": "#111827",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

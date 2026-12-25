@@ -1,0 +1,23 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,readFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {wbRecoveryFixture} from './test-support/wb-recovery-fixture.mjs';
+test('WB: реальный обрыв процесса после 100 принятых заказов восстанавливает тот же запуск',async t=>{
+  const directory=mkdtempSync(join(tmpdir(),'wb-take-crash-'));
+  const env={...process.env};delete env.NODE_TEST_CONTEXT;
+  const child=spawnSync(process.execPath,['test-support/wb-take-crash.mjs',directory],{env,encoding:'utf8',timeout:30000});
+  assert.equal(child.status,85,child.stdout+child.stderr);
+  const restored=JSON.parse(readFileSync(join(directory,'provider-after-crash.json'),'utf8'));
+  assert.equal(restored.accepted.length,100);
+  const f=await wbRecoveryFixture(t,{count:101,directory,restored});
+  const body={resumeName:f.supply.name};
+  assert.equal((await f.request('/assembly/take',body)).status,409,'Незавершённый процесс не обходит действующий замок');
+  t.mock.timers.tick(41*60*1000);
+  const result=await f.request('/assembly/take',body);assert.equal(result.status,200,JSON.stringify(result));
+  assert.equal(f.accepted.size,101);assert.equal(f.demand.positions.reduce((n,p)=>n+p.quantity,0),101);
+  assert.equal(f.writes.filter(w=>w.p==='/api/v3/supplies'&&w.method==='POST').length,1);
+  assert.deepEqual(f.writes.filter(w=>w.p.endsWith('/orders')).map(w=>w.body.orders.length),[100,1]);
+});

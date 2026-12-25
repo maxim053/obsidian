@@ -1,0 +1,61 @@
+{
+  "id": "office",
+  "title": "Офис",
+  "ui_origin": "https://basework.example.internal",
+  "embed_path": "/embed/",
+  "backend_origin": "https://basework.example.internal",
+  "contract_major": 1,
+  "capabilities": [
+    "registry.v1",
+    "handoff.v1",
+    "permissions.v1",
+    "identity.v1",
+    "embed.v1",
+    "draft.v1"
+  ],
+  "ui_release": "0.1.0",
+  "schema_version": "1.0.0",
+  "theme_version": "1.0.0",
+  "actions": [
+    "open",
+    "office.call",
+    "permissions.assign"
+  ],
+  "delegable_actions": [
+    "open",
+    "office.call"
+  ],
+  "resource_types": [],
+  "routes": [
+    "/overview"
+  ],
+  "roles": [
+    {
+      "code": "viewer",
+      "name": "Просмотр статусов",
+      "actions": [
+        "open"
+      ],
+      "delegable": true
+    },
+    {
+      "code": "member",
+      "name": "Сотрудник офиса",
+      "actions": [
+        "open",
+        "office.call"
+      ],
+      "delegable": true
+    },
+    {
+      "code": "application_admin",
+      "name": "Администратор приложения",
+      "actions": [
+        "open",
+        "office.call",
+        "permissions.assign"
+      ],
+      "delegable": false
+    }
+  ]
+}

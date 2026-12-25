@@ -1,0 +1,12 @@
+{% extends "account_security/base.html" %}
+{% block title %}Восстановительные коды{% endblock %}
+{% block width %}narrow{% endblock %}
+{% block content %}
+<h1>Сохраните восстановительные коды</h1>
+<section class="section">
+  <p>Коды показаны один раз. Храните их отдельно от пароля и устройства TOTP. Каждый код разрешает только восстановление фактора и действует однократно.</p>
+  <ul class="codes">{% for code in codes %}<li><code>{{ code }}</code></li>{% endfor %}</ul>
+  <p>Прежние сессии и доверенные устройства отозваны. Выполните новый вход.</p>
+  <a class="button primary" href="/auth/basework/login">Войти</a>
+</section>
+{% endblock %}

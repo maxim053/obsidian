@@ -1,0 +1,716 @@
+{% extends "account_security/base.html" %}
+{% block title %}Администрирование{% endblock %}
+{% block width %}wide{% endblock %}
+{% block content %}
+<div class="account-page-heading"><div><h1>Администрирование</h1><p class="intro">{% if main %}Сотрудники и доступ к рабочим приложениям.{% else %}Права сотрудников в вашем приложении.{% endif %}</p></div><div class="actions"><button id="reload" type="button">Обновить данные</button><a class="button quiet" href="/auth/security/confirm/">Подтвердить вход</a></div></div>
+<div id="status" role="status" aria-live="polite">Загрузка…</div>
+<div id="panel" hidden>
+<div class="account-tabs account-tabs--admin" role="tablist" aria-label="Администрирование" data-account-tabs hidden>
+<button id="tab-people" role="tab" aria-controls="pane-people" data-account-tab="people">Сотрудники</button>
+{% if can_view_presence %}<button id="tab-presence" role="tab" aria-controls="pane-presence" data-account-tab="presence">Онлайн <span id="presence-online-count" class="tab-count" hidden>0</span></button>{% endif %}
+<button id="tab-rights" role="tab" aria-controls="pane-rights" data-account-tab="rights">Права</button>
+{% if main %}<button id="tab-guide" role="tab" aria-controls="pane-guide" data-account-tab="guide">Инструкция</button>{% endif %}
+{% if main %}<button id="tab-groups" role="tab" aria-controls="pane-groups" data-account-tab="groups">Группы</button><button id="tab-roles" role="tab" aria-controls="pane-roles" data-account-tab="roles">Роли</button><button id="tab-apps" role="tab" aria-controls="pane-apps" data-account-tab="apps">Приложения</button>{% endif %}
+<button id="tab-history" role="tab" aria-controls="pane-history" data-account-tab="history">История</button>
+</div>
+<div class="account-context" data-account-context="people rights roles apps">
+<div data-account-context="people rights"><label for="person">Сотрудник</label><select id="person"></select></div>
+<div><label for="app">Приложение</label><select id="app"></select></div>
+</div>
+<div id="pane-people" role="tabpanel" aria-labelledby="tab-people" data-account-pane="people" tabindex="0">
+<div id="account-actions" class="section" {% if not main %}hidden{% endif %}>
+<div class="setting-row"><div><label for="display-name">Имя сотрудника</label><p class="muted">Отображается в профиле и приложениях.</p></div><div class="inline-field"><input id="display-name" maxlength="150"><button class="primary" data-account="profile">Сохранить</button></div></div>
+<div class="setting-row"><div><h2>Вход в аккаунт</h2><p class="muted">Новый код заменяет пароль и завершает сессии. Настройка MFA сохраняется.</p></div><button data-account="invitation">Выдать новый код</button></div>
+<div class="setting-row"><div><h2>Сессии сотрудника</h2><p class="muted">Завершить вход на всех устройствах.</p>{% if can_view_presence %}<p id="selected-user-presence" class="muted presence-inline-note" hidden></p>{% endif %}</div><button class="danger" data-account="sessions">Завершить все сессии</button></div>
+<div class="setting-row"><div><h2>Доступ к аккаунту</h2><p class="muted">Блокировка прекращает доступ ко всем приложениям.</p></div><button class="danger" data-account="block" id="block">Заблокировать</button></div>
+<details class="account-details"><summary>Административные права</summary><p class="muted">Управление BaseWork или выбранным выше приложением.</p><div class="actions"><button id="main-admin">Назначить главным администратором</button><button id="administrator">Назначить администратором</button><button id="app-admin">Назначить администратором приложения</button></div></details>
+</div>
+{% if not main %}<section class="section"><h2>Выбранный сотрудник</h2><p class="muted">На вкладке «Права» можно проверить доступ и изменить обычные роли. Аккаунтом управляет главный администратор.</p></section>{% endif %}
+<div id="invitation" class="section invitation" hidden><h2>Одноразовое приглашение</h2><p id="invite-login"></p><label for="invite-message">Готовый текст приглашения для отправки сотруднику (код действует 24 часа)</label><textarea id="invite-message" readonly rows="9" autocomplete="off"></textarea><label for="invite-code">Одноразовый код отдельно</label><input id="invite-code" readonly autocomplete="off"><div class="actions"><button type="button" class="primary" id="copy-invite-message">Скопировать приглашение</button><button type="button" id="copy-invite-code">Скопировать только код</button><a id="invite-link" href="/auth/basework/access">Страница установки пароля</a></div><div id="invite-copy-status" class="operation-status" role="status"></div><p class="muted">Код виден только сейчас. При ошибке ввода пароля сотрудник может повторить попытку с тем же кодом.</p></div>
+{% if main %}<details class="section account-details add-account"><summary>Добавить сотрудника</summary><form id="new-user"><div class="p2-grid"><div><label for="new-login">Логин</label><input id="new-login" required pattern="[a-zA-Z0-9][a-zA-Z0-9_.\-]{2,63}" maxlength="64" aria-describedby="new-login-hint"><p id="new-login-hint" class="muted">От 3 до 64 символов без пробелов. Начните с латинской буквы или цифры. Далее можно использовать также точку, дефис и подчёркивание.</p></div><div><label for="new-name">Имя</label><input id="new-name" required maxlength="150"></div></div><fieldset id="new-user-roles"><legend>Начальные роли</legend></fieldset><button class="primary" type="submit">Создать аккаунт</button><div id="new-user-status" class="operation-status" data-operation-status role="status" tabindex="-1"></div></form><p class="muted">Выбранные начальные роли и одноразовый код выдаются сразу при создании.</p></details><details class="section account-details" id="default-roles-box"><summary>Доступы по умолчанию для новых сотрудников</summary><p class="muted">Эти роли автоматически отмечаются при добавлении нового сотрудника. Менять набор может только главный администратор.</p><fieldset id="default-roles"><legend>Роли по умолчанию</legend></fieldset><button class="primary" id="save-default-roles" type="button">Сохранить по умолчанию</button></details>{% endif %}
+</div>
+<div id="pane-rights" role="tabpanel" aria-labelledby="tab-rights" data-account-pane="rights" tabindex="0">
+<section class="section"><h2>Проверка доступа</h2><div class="p2-grid"><div><label for="action">Действие</label><select id="action"></select></div><div><label for="resource-type">Тип ресурса</label><select id="resource-type"></select></div><div><label for="resource-id">ID ресурса</label><input id="resource-id" maxlength="128"></div></div><button id="explain" type="button">Проверить право</button><p id="decision" role="status"></p><ul id="sources"></ul>
+<div class="settings-divider"></div><h2>Роли сотрудника</h2><div class="p2-grid"><div><label for="role">Роль</label><select id="role"></select></div><div><label for="subject-group">Кому назначить</label><select id="subject-group"><option value="">Выбранному сотруднику</option></select></div></div><button class="primary" id="grant">Назначить роль</button>
+<table><thead><tr><th>Назначение</th><th>Область</th><th>Действие</th></tr></thead><tbody id="assigned"></tbody></table>
+<details class="account-details"><summary>Личные исключения</summary><p class="muted">Применяются к действию и ресурсу, выбранным в проверке доступа. Личный запрет перекрывает роли и группы.</p><div class="actions"><button id="allow">Лично разрешить действие</button><button class="danger" id="deny">Лично запретить действие</button></div></details><p class="action-hint">Изменение прав завершает прежние сессии затронутых сотрудников.</p></section>
+</div>
+{% if main %}
+<div id="pane-groups" role="tabpanel" aria-labelledby="tab-groups" data-account-pane="groups" tabindex="0"><section class="section account-form"><h2>Группы сотрудников</h2><p class="muted">Объединяйте сотрудников, чтобы назначать им общие роли.</p><div class="p2-grid"><div><label for="group">Группа</label><select id="group"></select></div><div><label for="group-name">Название группы</label><input id="group-name" maxlength="150"></div></div><fieldset id="members"><legend>Состав группы</legend></fieldset><div class="actions"><button class="primary" id="save-group">Сохранить группу</button><button class="danger" id="deactivate-group">Отключить группу</button></div></section></div>
+<div id="pane-roles" role="tabpanel" aria-labelledby="tab-roles" data-account-pane="roles" tabindex="0"><section class="section account-form"><h2>Роли приложения</h2><label for="edit-role">Роль для изменения</label><select id="edit-role"></select><div class="p2-grid"><div><label for="role-code">Код новой роли</label><input id="role-code" maxlength="64"></div><div><label for="role-name">Название роли</label><input id="role-name" maxlength="150"></div></div><fieldset id="role-actions"><legend>Разрешённые действия</legend></fieldset><button class="primary" id="save-role">Сохранить роль</button><p class="action-hint">Новые действия приложения не добавляются в существующую роль автоматически.</p></section></div>
+<div id="pane-apps" role="tabpanel" aria-labelledby="tab-apps" data-account-pane="apps" tabindex="0"><section class="section account-form"><h2>Подключение приложения</h2><p id="registration" class="muted"></p><label for="prepared">Подготовленный манифест</label><select id="prepared" aria-describedby="prepared-empty"></select><p id="prepared-empty" class="muted" hidden>Нет подготовленных вариантов подключения для этого приложения.</p><details class="account-details"><summary>Параметры подключения</summary><pre id="manifest"></pre></details><div class="actions"><button class="primary" id="activate">Активировать выбранный манифест</button><button class="danger" id="enable">Включить приложение</button></div></section></div>
+{% endif %}
+<div id="pane-history" role="tabpanel" aria-labelledby="tab-history" data-account-pane="history" tabindex="0"><section class="section"><h2>История изменений</h2><p class="muted">Отмена проверяет, что изменение не затронет более позднюю работу. Завершённые сессии и использованные коды не восстанавливаются.</p><div class="history-scroll"><table><thead><tr><th>Время</th><th>Кто</th><th>Изменение</th><th>Приложение</th><th>Действие</th></tr></thead><tbody id="audit"></tbody></table></div><button id="history-more" hidden>Показать ещё</button></section></div>
+{% if can_view_presence %}
+<div id="pane-presence" role="tabpanel" aria-labelledby="tab-presence" data-account-pane="presence" tabindex="0">
+<section class="section">
+  <div class="presence-head">
+    <div>
+      <h2>Кто в сети и время работы</h2>
+      <p class="muted">Учёт вкладок, активности и времени в приложениях (время МСК). Фоновый опрос не продлевает защитный таймаут сессии.</p>
+    </div>
+    <div class="actions">
+      <button type="button" id="presence-refresh">Обновить</button>
+    </div>
+  </div>
+  <div class="presence-toolbar">
+    <div class="actions presence-presets" role="group" aria-label="Период статистики">
+      <button type="button" class="primary" data-presence-preset="today">Сегодня</button>
+      <button type="button" data-presence-preset="yesterday">Вчера</button>
+      <button type="button" data-presence-preset="7d">7 дней</button>
+      <button type="button" data-presence-preset="30d">30 дней</button>
+    </div>
+    <div class="presence-filters">
+      <div><label for="presence-date">Конечная дата</label><input id="presence-date" type="date"></div>
+      <div><label for="presence-filter">Статус</label><select id="presence-filter"><option value="all">Все сотрудники</option><option value="active_now">Сейчас в сети (онлайн и отошли)</option><option value="online">Только активные сейчас</option><option value="offline">Не в сети / без вкладок</option></select></div>
+      <div><label for="presence-search">Поиск</label><input id="presence-search" type="search" autocomplete="off" spellcheck="false" placeholder="Имя, логин или приложение…"></div>
+    </div>
+  </div>
+  <p id="presence-status" class="muted" role="status" aria-live="polite">Загружаем присутствие…</p>
+  <div id="presence-summary" class="presence-summary"></div>
+  <div class="presence-scroll">
+    <table class="presence-table">
+      <thead><tr><th>Сотрудник</th><th>Статус сейчас</th><th>Где открыт</th><th>Последняя активность</th><th>Время и разделы за период</th></tr></thead>
+      <tbody id="presence-users"></tbody>
+    </table>
+  </div>
+</section>
+<section class="section">
+  <div class="presence-head">
+    <div>
+      <h2>Журнал сеансов за период</h2>
+      <p class="muted">До 100 последних сеансов работы за выбранный период (начало, завершение, причина и открытые разделы).</p>
+    </div>
+    <div class="presence-visit-filter">
+      <label for="presence-visit-user">Фильтр по сотруднику</label>
+      <select id="presence-visit-user"><option value="">Все сотрудники</option></select>
+    </div>
+  </div>
+  <div class="presence-scroll">
+    <table class="presence-table presence-visits-table">
+      <thead><tr><th>Сотрудник</th><th>Начало (МСК)</th><th>Завершение</th><th>Онлайн / Активен</th><th>Разделы и последний экран</th></tr></thead>
+      <tbody id="presence-visits"></tbody>
+    </table>
+  </div>
+</section>
+</div>
+{% endif %}
+{% if main %}{% include "central/admin_guide.html" %}{% endif %}
+</div>
+<style>.p2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:14px 0}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:10px 8px;border-bottom:1px solid var(--line)}.history-scroll,.presence-scroll{overflow-x:auto}.history-detail{min-width:220px;white-space:pre-wrap}fieldset{border:1px solid var(--line);margin:16px 0;max-height:260px;overflow:auto}fieldset label{font-weight:400}#decision{margin-top:16px}#status{margin:16px 0;color:var(--muted)}#invitation textarea{max-width:640px;display:block;margin-bottom:12px;line-height:1.5;resize:vertical}.presence-inline-note{margin-top:8px}.presence-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px}.presence-head p{margin:0}.presence-toolbar{display:grid;gap:14px;margin-bottom:14px}.presence-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.presence-filters > div{min-width:0}.presence-visit-filter{min-width:220px;max-width:320px}.presence-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0 18px}.presence-card{padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--canvas)}.presence-card-label{font-size:12px;color:var(--muted);margin-bottom:4px}.presence-card-value{font-size:20px;font-weight:600;line-height:1.2}.presence-card-sub{font-size:12px;color:var(--muted);margin-top:4px}.account-page .presence-table{table-layout:auto;min-width:760px}.presence-status{display:inline-flex;align-items:center;gap:7px;font-weight:500}.presence-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:var(--muted)}.presence-dot--online{background:#1d7f4b}.presence-dot--idle{background:#b26a00}.presence-dot--session{background:var(--accent)}.presence-dot--blocked{background:var(--error)}:root[data-theme='dark'] .presence-dot--online{background:#5fd192}:root[data-theme='dark'] .presence-dot--idle{background:#f0b65a}.presence-sub{font-size:12px;color:var(--muted);margin-top:4px}.presence-badge{display:inline-block;margin-left:6px;padding:1px 6px;border:1px solid var(--line);border-radius:5px;font-size:11px;color:var(--muted);font-weight:400}.presence-tabs-details{margin-top:6px;font-size:12px}.presence-tabs-details summary{cursor:pointer;color:var(--accent)}.presence-tabs-list{margin:6px 0 0;padding-left:16px;color:var(--muted)}.presence-scope-list{margin:6px 0 0;padding:0;list-style:none;font-size:12px;color:var(--muted)}.presence-scope-list li{margin-top:2px}.presence-user-link{margin-top:6px}</style>
+{% endblock %}
+{% block scripts %}
+<script>
+(() => {
+  const el = id => document.getElementById(id);
+  let state, csrf, auditEvents = [], auditCursor = null, saving = false, accessClosed = false;
+  const labels = {open:'Открыть',read:'Читать',edit:'Редактировать',repair:'Исправить пропуск','office.call':'Голосовые звонки','dashboard.read':'Просмотр дашборда','comments.write':'Комментарии к габаритам','snapshots.write':'Загрузка снимков данных','integrations.read':'Просмотр интеграций','integrations.write':'Настройка интеграций','integrations.refresh':'Обновление интеграций','ambassadors.read':'Просмотр амбассадоров','ambassadors.settings':'Настройки амбассадоров','ambassadors.check':'Проверка амбассадоров','ambassadors.collect':'Сбор амбассадоров','crm.analyst':'Аналитик (только просмотр)','crm.scout':'Стажёр / скаут (Ур. 0)','crm.manager':'Менеджер (Ур. 1)','crm.lead':'Админ / старший менеджер (Ур. 2)','reports.read':'Просмотр отчётов','reports.upload':'Загрузка отчётов','reports.delete':'Удаление отчётов','permissions.assign':'Назначать права','booking.create':'Создавать бронь','booking.update_own':'Менять свои','booking.cancel_own':'Отменять свои','booking.update_any':'Менять любые','booking.cancel_any':'Отменять любые','users.manage':'Управлять аккаунтами','groups.manage':'Управлять группами','applications.register':'Подключать приложения','application_admins.manage':'Назначать администраторов','sessions.revoke':'Завершать сессии'};
+  const names = {user:'Создан аккаунт',profile:'Изменено имя',block:'Изменена блокировка',invitation:'Выдан код',invitation_accepted:'Установлен пароль',group:'Изменена группа',role:'Изменена роль',default_roles:'Изменены роли по умолчанию',default_roles_backfill:'Выданы начальные роли сотрудникам',assignment:'Изменено назначение',rule:'Изменено личное правило',main_admin:'Изменён главный администратор',administrator:'Изменён администратор',app_admin:'Изменён администратор приложения',activate:'Изменено подключение',application:'Изменено приложение',sessions:'Завершены сессии',credential_rotate:'Ротация удостоверения',credential_revoke:'Отозвано удостоверение',undo:'Отменено изменение'};
+  const errorText = {denied:'Нет разрешения на это действие.',central_stale_revision:'Данные изменены другим администратором. Обновите их и проверьте свою правку.',central_stale_registration:'Регистрация уже изменилась. Обновите данные.',central_last_administrator:'Нельзя отключить последнего действующего главного администратора.',central_confirmation_required:'Подтвердите вход администратора, затем повторите действие.',central_mfa_enrollment_required:'Главный администратор должен сначала подключить MFA в своём профиле.',central_primary_protected:'Действие доступно только главному администратору или затрагивает его права.',central_admin_transition_required:'Сначала снимите роль администратора, затем назначьте главную роль.',central_undo_conflict:'После этого изменения появились новые правки. Проверьте текущее состояние.',central_undo_unavailable:'Автоматически отменить это изменение нельзя.',central_invalid_default_roles:'Проверьте выбранные роли по умолчанию.',access_unavailable:'Сервис прав недоступен. Изменения не подтверждены.',invalid_request:'Проверьте заполнение полей.'};
+  Object.assign(errorText, {
+    central_administrator_password_required: 'Сотрудник ещё не установил пароль. Попросите его завершить установку по одноразовому коду, затем назначьте администратором.',
+    central_administrator_inactive: 'Аккаунт заблокирован. Разблокируйте его перед назначением администратора.',
+    central_administrator_archived: 'Архивный аккаунт нельзя назначить администратором. Выберите действующий аккаунт.',
+    central_administrator_state_changed: 'Не удалось подтвердить состояние аккаунта. Обновите данные и проверьте выбранного сотрудника.',
+  });
+  const selectedUser = () => state.users.find(x=>x.id===el('person').value);
+  const selectedApp = () => state.applications.find(x=>x.id===el('app').value);
+  function option(select,value,text){const node=document.createElement('option');node.value=value;node.textContent=text;select.append(node);}
+  function options(id,items,blank){const node=el(id);if(!node)return;const before=node.value;node.replaceChildren();if(blank)option(node,'',blank);for(const [value,text] of items)option(node,value,text);if([...node.options].some(x=>x.value===before))node.value=before;}
+  async function request(path,value){const response=await fetch('/api/v1/central/'+path,{method:value?'POST':'GET',cache:'no-store',headers:value?{'Content-Type':'application/json','X-CSRFToken':csrf}:{},body:value?JSON.stringify(value):undefined});let data;try{data=await response.json();}catch{throw new Error('Сервис прав недоступен. Исход операции не подтверждён; обновите данные перед повтором.');}if(!response.ok){if(response.status===401){el('panel').hidden=true;}throw new Error(errorText[data.error]||'Доступ не подтверждён. Войдите заново или обновите данные.');}return data;}
+  function status(text){el('status').textContent=text;}
+  async function load(){const actual=await request('state');if(accessClosed)return;state=actual;csrf=state.csrfToken;auditEvents=state.audit;auditCursor=state.audit_next;options('person',state.users.map(u=>[u.id,u.name+' · '+u.username]));options('app',state.applications.map(a=>[a.id,a.manifest.title]));options('subject-group',state.groups.filter(g=>g.active).map(g=>[g.id,'Группе: '+g.name]),'Выбранному сотруднику');options('group',state.groups.map(g=>[g.id,g.name+(g.active?'':' (отключена)')]),'Новая группа');el('panel').hidden=false;render();renderAdminControls();renderGroup();if(typeof renderDefaultRoles==='function')renderDefaultRoles();renderHistory();if(typeof syncPresence==='function')void syncPresence(false);status('Данные получены с сервера.');}
+  function personName(id){return state.users.find(u=>u.id===id)?.name||(id?'Неизвестный сотрудник':'Система');}
+  function roleLabel(id){const role=state.roles.find(r=>r.id===id);if(!role)return id;const app=state.applications.find(a=>a.id===role.application_id);return (app?app.manifest.title+' — ':'')+role.name;}
+  function describeSnapshot(value){
+    if(value===null)return 'Не существовало';
+    if(!value)return 'Нет данных';
+    const parts=[];
+    if(value.user)parts.push('Сотрудник: '+personName(value.user));
+    if(value.name)parts.push('Название: '+value.name);
+    if(typeof value.active==='boolean')parts.push(value.active?'Включено':'Отключено');
+    if(typeof value.enabled==='boolean')parts.push(value.enabled?'Приложение включено':'Приложение отключено');
+    if(value.action)parts.push('Действие: '+(labels[value.action]||value.action));
+    if(value.effect)parts.push(value.effect==='deny'?'Личный запрет':'Личное разрешение');
+    if(value.role)parts.push('Роль: '+(state.roles.find(r=>r.id===value.role)?.name||value.role));
+    if(value.group)parts.push('Группа: '+(state.groups.find(g=>g.id===value.group)?.name||value.group));
+    if(Array.isArray(value.roles))parts.push('Роли: '+(value.roles.map(roleLabel).join(', ')||'нет'));
+    if(value.actions)parts.push('Действия: '+value.actions.map(a=>labels[a]||a).join(', '));
+    if(value.members)parts.push('Участники: '+(value.members.map(personName).join(', ')||'нет'));
+    if(value.manifest)parts.push('Версия подключения: '+value.manifest.ui_release);
+    if(value.scope_type)parts.push('Область: '+value.scope_type+' / '+value.scope_id);
+    return parts.join('\n')||'Нет подробностей';
+  }
+  function renderHistory(){
+    const undone=new Set(auditEvents.filter(e=>e.operation==='undo').map(e=>e.details.undo_of));
+    el('audit').replaceChildren();
+    for(const event of auditEvents){
+      const tr=document.createElement('tr'), date=document.createElement('td'), actor=document.createElement('td');
+      date.textContent=new Date(event.occurred_at).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',hour12:false});
+      actor.textContent=personName(event.actor_id);tr.append(date,actor);
+      const change=document.createElement('td');change.className='history-detail';
+      const title=document.createElement('div');title.textContent=names[event.operation]||event.operation;change.append(title);
+      const details=event.details||{};
+      if(Object.hasOwn(details,'before')&&Object.hasOwn(details,'after')){
+        const detail=document.createElement('details'),summary=document.createElement('summary'),text=document.createElement('div');
+        summary.textContent='Что изменилось';
+        let body='Было: '+describeSnapshot(details.before)+'\nСтало: '+describeSnapshot(details.after);
+        if(Array.isArray(details.assigned_roles)&&details.assigned_roles.length){body+='\nНачальные роли: '+details.assigned_roles.map(roleLabel).join(', ');}
+        text.textContent=body;
+        detail.append(summary,text);change.append(detail);
+      }else if(Array.isArray(details.roles)&&details.roles.length){
+        const text=document.createElement('div');text.textContent='Роли: '+details.roles.map(roleLabel).join(', ')+(typeof details.granted_users==='number'?' · сотрудников: '+details.granted_users:'');change.append(text);
+      }else if(details.user){const text=document.createElement('div');text.textContent='Сотрудник: '+personName(details.user);change.append(text);}
+      tr.append(change);
+      const app=document.createElement('td');app.textContent=state.applications.find(a=>a.id===event.application_id)?.manifest.title||(event.application_id==='bloggers'?'Блогеры (перенесено во Внешнюю рекламу)':event.application_id)||'BaseWork';tr.append(app);
+      const action=document.createElement('td');
+      if(state.primary&&event.application_id!=='bloggers'&&Object.hasOwn(details,'before')&&Object.hasOwn(details,'after')&&!undone.has(event.id)){
+        const button=document.createElement('button');button.textContent=event.operation==='user'?'Заблокировать':'Отменить';button.onclick=()=>run(report=>undoEvent(event,report),button);action.append(button);
+      }else if(undone.has(event.id)){action.textContent='Отменено';}
+      tr.append(action);el('audit').append(tr);
+    }
+    el('history-more').hidden=!auditCursor;
+  }
+  async function undoEvent(event,report){
+    if(saving)return;saving=true;
+    try{await request('undo',{event:event.id,revision:state.revision});
+      try{await load();}catch{report('Отмена подтверждена, но список не обновился. Обновите данные перед повтором.');return;}
+      report('Изменение отменено.');
+    }finally{saving=false;}
+  }
+  function renderAdminControls(){
+    const user=selectedUser();if(!user)return;
+    const protectedUser=!state.primary&&user.main_admin;
+    el('main-admin').hidden=!state.primary;el('administrator').hidden=!state.primary;
+    el('main-admin').disabled=!!user.administrator;el('administrator').disabled=!!user.main_admin;
+    el('administrator').textContent=user.administrator?'Снять администратора':'Назначить администратором';
+    el('app-admin').disabled=protectedUser;
+    document.querySelectorAll('[data-account]').forEach(button=>button.disabled=protectedUser);
+  }
+  function render(){const user=selectedUser(),app=selectedApp();if(!user||!app)return;options('action',app.manifest.actions.map(a=>[a,labels[a]||a]));options('resource-type',app.manifest.resource_types.map(t=>[t,t]),'Всё приложение');options('role',state.roles.filter(r=>r.application_id===app.id&&r.delegable&&r.active).map(r=>[r.id,r.name]));el('display-name').value=user.name;el('block').textContent=user.active?'Заблокировать':'Разблокировать';el('main-admin').textContent=user.main_admin?'Снять главного администратора':'Назначить главным администратором';el('app-admin').textContent=state.app_admins?.some(a=>a.user_id===user.id&&a.application_id===app.id)?'Снять администратора приложения':'Назначить администратором приложения';el('assigned').replaceChildren();for(const row of state.assignments.filter(a=>a.active&&state.roles.some(r=>r.id===a.role_id&&r.application_id===app.id)&&(a.user_id===user.id||a.group_id===el('subject-group').value))){const role=state.roles.find(r=>r.id===row.role_id);addRow((row.group_id?'Группа: '+state.groups.find(g=>g.id===row.group_id)?.name+' · ':'')+role.name,row,report=>mutate('assignment',{id:row.id,application:app.id,role:row.role_id,user:row.user_id,group:row.group_id,scope_type:row.scope_type,scope_id:row.scope_id,active:false},report));}for(const row of state.rules.filter(r=>r.active&&r.user_id===user.id&&r.application_id===app.id)){addRow((row.effect==='deny'?'Личный запрет: ':'Личное разрешение: ')+(labels[row.action]||row.action),row,report=>mutate('rule',{id:row.id,application:app.id,user:user.id,action:row.action,effect:row.effect,scope_type:row.scope_type,scope_id:row.scope_id,active:false},report));}el('decision').textContent='';el('sources').replaceChildren();if(state.main){options('edit-role',state.roles.filter(r=>r.application_id===app.id&&r.delegable).map(r=>[r.id,r.name]),'Новая роль');renderRole();options('prepared',state.prepared.filter(p=>p.application_id===app.id).map(p=>[p.id,p.manifest.title+' · '+p.manifest.ui_release+' · '+p.digest.slice(0,12)]));renderManifest();el('registration').textContent=(app.enabled?'Приложение включено. ':'Приложение отключено. ')+app.manifest.ui_origin;el('enable').textContent=app.enabled?'Отключить приложение':'Включить приложение';}}
+  function addRow(name,row,remove){const tr=document.createElement('tr');for(const value of [name,row.scope_type?row.scope_type+': '+row.scope_id:'Всё приложение']){const td=document.createElement('td');td.textContent=value;tr.append(td);}const td=document.createElement('td'),button=document.createElement('button');button.textContent='Отозвать';button.onclick=event=>run(remove,event.currentTarget);td.append(button);tr.append(td);el('assigned').append(tr);}
+  function checks(container,items,selected){container.querySelectorAll('label').forEach(n=>n.remove());for(const [value,text]of items){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=value;input.checked=selected.includes(value);label.append(input,document.createTextNode(' '+text));container.append(label);}}
+  function renderGroup(){if(!state?.main)return;const group=state.groups.find(g=>g.id===el('group').value);el('group-name').value=group?.name||'';checks(el('members'),state.users.map(u=>[u.id,u.name]),group?.members||[]);}
+  function renderRole(){if(!state?.main)return;const role=state.roles.find(r=>r.id===el('edit-role').value);el('role-code').value=role?.code||'';el('role-code').disabled=!!role;el('role-name').value=role?.name||'';checks(el('role-actions'),selectedApp().manifest.delegable_actions.map(a=>[a,labels[a]||a]),role?.actions||[]);}
+  function delegableRoles(){const appTitles=new Map(state.applications.map(a=>[a.id,a.manifest.title]));return state.roles.filter(r=>r.application_id!=='basework'&&r.delegable&&r.active&&appTitles.has(r.application_id)).sort((a,b)=>(appTitles.get(a.application_id)+' '+a.name).localeCompare(appTitles.get(b.application_id)+' '+b.name,'ru')).map(r=>[r.id,appTitles.get(r.application_id)+' — '+r.name]);}
+  function renderDefaultRoles(){if(!state?.main)return;const items=delegableRoles(),defaults=state.default_roles||[];if(el('default-roles'))checks(el('default-roles'),items,defaults);if(el('new-user-roles'))checks(el('new-user-roles'),items,defaults);if(el('save-default-roles'))el('save-default-roles').disabled=!state.primary||!items.length;}
+  function renderManifest(){
+    const prepared=state.prepared?.find(item=>item.id===el('prepared').value);
+    el('manifest').textContent=prepared?JSON.stringify({
+      origin:prepared.manifest.ui_origin,backend:prepared.manifest.backend_origin,
+      contract:prepared.manifest.contract_major,actions:prepared.manifest.actions
+    },null,2):'Нет подготовленного манифеста.';
+    el('activate').disabled=!prepared||!state.primary;
+    el('prepared').disabled=!prepared||!state.primary;
+    el('enable').disabled=!state.primary;
+    el('prepared-empty').hidden=!!prepared;
+  }
+  function invitePath(username){return '/auth/basework/access?username='+encodeURIComponent(username).replace(/\./g,'%2E');}
+  function formatInvitation(username,code){
+    const origin=(typeof location!=='undefined'&&location.origin)?location.origin:'https://basework.example.internal';
+    return [
+      'Привет! Тебе создан доступ в BaseWork.',
+      '',
+      'Перейди по ссылке для установки пароля:',
+      origin+invitePath(username),
+      '',
+      'Одноразовый код:',
+      code,
+      '',
+      'Логин подставится автоматически ('+username+'). Придумай пароль от 6 символов (не только цифры и не простые слова вроде qwerty) и повтори его.',
+      'Код действует 24 часа. Если ошибёшься с паролем, код не сгорит — поправь пароль и отправь форму ещё раз.',
+    ].join('\n');
+  }
+  async function mutate(operation,payload,report=status){
+    if(saving)return;
+    saving=true;
+    const recipient=operation==='invitation'?state.users.find(user=>user.id===payload.user):null;
+    if(operation==='invitation'){el('invite-code').value='';if(el('invite-message'))el('invite-message').value='';el('invitation').hidden=true;if(el('invite-copy-status'))el('invite-copy-status').textContent='';}
+    try{
+      const result=await request('change',{operation,payload,revision:state.revision});
+      // Код показывается до обновления списка: запись уже подтверждена сервером.
+      if(result.code){
+        const accessPath=invitePath(recipient.username);
+        el('invite-login').textContent='Логин: '+recipient.username;
+        el('invite-code').value=result.code;
+        if(el('invite-message'))el('invite-message').value=formatInvitation(recipient.username,result.code);
+        if(el('invite-link'))el('invite-link').href=accessPath;
+        if(el('invite-copy-status'))el('invite-copy-status').textContent='';
+        el('invitation').hidden=false;
+      }
+      try{await load();}catch{report('Изменение подтверждено сервером, но список не удалось обновить. Не повторяйте действие; нажмите «Обновить данные».');return result;}
+      report(operation==='user'?'Аккаунт создан.':operation==='invitation'?'Одноразовый код выдан.':'Изменение подтверждено сервером.');return result;
+    }finally{saving=false;}
+  }
+  function feedbackFor(button){
+    const container=button.closest('.setting-row, details, form, .section') || button.parentElement;
+    let notice=container.querySelector(':scope > [data-operation-status]');
+    if(!notice){
+      notice=document.createElement('div');
+      notice.className='operation-status';
+      notice.dataset.operationStatus='';
+      notice.setAttribute('role','status');
+      notice.tabIndex=-1;
+    }
+    const anchor=button.closest('table, .actions, .inline-field') || button;
+    anchor.after(notice);
+    return (message,error=false)=>{
+      notice.textContent=message;
+      notice.dataset.error=String(error);
+      if(error)notice.focus();
+    };
+  }
+  async function run(action,button=null){
+    if(button&&saving)return;
+    const report=button?feedbackFor(button):status;
+    const wasDisabled=button?.disabled;
+    if(button){
+      button.disabled=true;
+      button.setAttribute('aria-busy','true');
+      report('Выполняем…');
+    }
+    try{
+      await action(report);
+    }catch(error){
+      report(error.message,true);
+    }finally{
+      if(button?.isConnected){
+        button.disabled=wasDisabled || (button.id==='activate'&&!el('prepared').value);
+        button.removeAttribute('aria-busy');
+      }
+    }
+  }
+  function onAction(id,action){
+    el(id).onclick=event=>run(action,event.currentTarget);
+  }
+  el('reload').onclick=()=>{if(!el('person')){location.reload();return;}run(load);};
+  el('person').onchange=()=>{clear();render();renderAdminControls();if(typeof renderSelectedUserPresence==='function')renderSelectedUserPresence();};
+  el('app').onchange=()=>{render();renderAdminControls();};
+  el('subject-group').onchange=()=>{render();renderAdminControls();};
+  onAction('history-more',async report=>{const page=await request('history?cursor='+encodeURIComponent(auditCursor));auditEvents.push(...page.events);auditCursor=page.next;renderHistory();report('История загружена.');});
+  onAction('explain',async report=>{
+    const decision=await request('explain',{
+      user:el('person').value,application:el('app').value,action:el('action').value,
+      resource_type:el('resource-type').value,resource_id:el('resource-id').value
+    });
+    el('decision').textContent=decision.allowed?'Разрешено':decision.reason_code==='personal_deny'
+      ?'Запрещено личным правилом':decision.reason_code==='no_assignment'
+      ?'Отказ: нет назначения':decision.reason_code==='application_disabled'
+      ?'Приложение отключено':'Отказ: '+decision.reason_code;
+    el('sources').replaceChildren();
+    for(const source of decision.sources){
+      const item=document.createElement('li');
+      item.textContent=source.kind==='group'?'Группа '+source.group+', роль '+source.role
+        :source.role||({personal_deny:'Личный запрет',personal_allow:'Личное разрешение'}[source.kind]||source.kind);
+      el('sources').append(item);
+    }
+    report('');
+  });
+  onAction('grant',report=>mutate('assignment',{
+    application:el('app').value,role:el('role').value,
+    user:el('subject-group').value?null:el('person').value,group:el('subject-group').value||null,
+    scope_type:el('resource-type').value,scope_id:el('resource-id').value,active:true
+  },report));
+  for(const effect of ['allow','deny']){
+    onAction(effect,report=>mutate('rule',{
+      application:el('app').value,user:el('person').value,action:el('action').value,
+      effect,scope_type:el('resource-type').value,scope_id:el('resource-id').value,active:true
+    },report));
+  }
+  if({% if main %}true{% else %}false{% endif %}){
+    document.querySelectorAll('[data-account]').forEach(button=>{
+      button.onclick=event=>run(report=>{
+        const operation=button.dataset.account;
+        return mutate(operation,{
+          user:el('person').value,
+          ...(operation==='profile'?{name:el('display-name').value}:operation==='block'?{active:!selectedUser().active}:{})
+        },report);
+      },event.currentTarget);
+    });
+    onAction('main-admin',report=>mutate('main_admin',{user:el('person').value,active:!selectedUser().main_admin},report));
+    onAction('administrator',report=>mutate('administrator',{user:el('person').value,active:!selectedUser().administrator},report));
+    onAction('app-admin',report=>mutate('app_admin',{
+      user:el('person').value,application:el('app').value,
+      active:!state.app_admins.some(item=>item.user_id===el('person').value&&item.application_id===el('app').value)
+    },report));
+    el('new-user').onsubmit=event=>{
+      event.preventDefault();
+      clear();
+      run(async report=>{
+        const roles=el('new-user-roles')?[...el('new-user-roles').querySelectorAll('input:checked')].map(input=>input.value):undefined;
+        const result=await mutate('user',{username:el('new-login').value,name:el('new-name').value,...(roles!==undefined?{roles}:{})},report);
+        if(result){
+          el('new-login').value='';
+          el('new-name').value='';
+          if(state.users.some(user=>user.id===result.user)){
+            el('person').value=result.user;
+            render();
+            renderAdminControls();
+            await mutate('invitation',{user:result.user},report);
+          }
+        }
+      },event.submitter || el('new-user').querySelector('button[type="submit"]'));
+    };
+    if(el('save-default-roles')){
+      onAction('save-default-roles',report=>mutate('default_roles',{
+        roles:[...el('default-roles').querySelectorAll('input:checked')].map(input=>input.value)
+      },report));
+    }
+    el('group').onchange=renderGroup;
+    for(const [id,active] of [['save-group',true],['deactivate-group',false]]){
+      onAction(id,report=>mutate('group',{
+        ...(el('group').value?{id:el('group').value}:{}),name:el('group-name').value,
+        members:[...el('members').querySelectorAll('input:checked')].map(input=>input.value),active
+      },report));
+    }
+    el('edit-role').onchange=renderRole;
+    onAction('save-role',report=>mutate('role',{
+      ...(el('edit-role').value?{id:el('edit-role').value}:{}),application:el('app').value,
+      code:el('role-code').value,name:el('role-name').value,
+      actions:[...el('role-actions').querySelectorAll('input:checked')].map(input=>input.value),active:true
+    },report));
+    el('prepared').onchange=renderManifest;
+    onAction('activate',report=>{
+      const prepared=state.prepared.find(item=>item.id===el('prepared').value);
+      if(!prepared){report('Нет подготовленного варианта подключения.',true);return;}
+      return mutate('activate',{
+        application:el('app').value,prepared:prepared.id,digest:prepared.digest,
+        registration_revision:selectedApp().revision,enabled:true
+      },report);
+    });
+    onAction('enable',report=>mutate('application',{
+      application:el('app').value,enabled:!selectedApp().enabled,
+      registration_revision:selectedApp().revision
+    },report));
+  }
+  let presenceData=null,presenceEpoch=0,presenceTimer=0,presenceLastFetch=0,presenceQuery=null;
+  const presenceSectionNames={desktop:'Рабочий стол',admin:'Администрирование',security:'Пароль, MFA и сессии',profile:'Профиль',notifications:'Уведомления',other:'Другой раздел'};
+  const presenceEndReasons={leave:'закрыл вкладку',logout:'вышел',timeout:'таймаут'};
+  function moscowDateIso(offsetDays=0){
+    const target=new Date(Date.now()-offsetDays*86400000);
+    return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(target);
+  }
+  function formatDuration(total){
+    const s=Math.max(0,Math.round(Number(total)||0));
+    if(s<60)return s+' с';
+    const h=Math.floor(s/3600),m=Math.floor((s%3600)/60);
+    return h?(h+' ч '+m+' мин'):(m+' мин');
+  }
+  function formatMoscowTime(iso,withSeconds=false){
+    if(!iso)return '—';
+    return new Date(iso).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',hour12:false,day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',...(withSeconds?{second:'2-digit'}:{})});
+  }
+  function formatRelative(iso,nowIso){
+    if(!iso)return '';
+    const diff=Math.max(0,Math.round((new Date(nowIso||Date.now()).getTime()-new Date(iso).getTime())/1000));
+    if(diff<45)return 'только что';
+    if(diff<3600)return Math.floor(diff/60)+' мин назад';
+    if(diff<86400)return Math.floor(diff/3600)+' ч назад';
+    return Math.floor(diff/86400)+' дн назад';
+  }
+  function presenceLocationText(section,appCode,appTitle,appPath){
+    const base=section==='app'?(appTitle||state?.applications?.find(a=>a.id===appCode)?.manifest?.title||appCode||'Приложение'):(presenceSectionNames[section]||'Другой раздел');
+    return (appPath&&section==='app'&&appPath!=='/overview')?(base+' ('+appPath+')'):base;
+  }
+  function presenceScopeLabel(scopeKey,fallbackTitle=''){
+    if(fallbackTitle)return fallbackTitle;
+    if(!scopeKey)return 'Другой раздел';
+    if(scopeKey.startsWith('app:')){
+      const code=scopeKey.slice(4);
+      return state?.applications?.find(a=>a.id===code)?.manifest?.title||code;
+    }
+    if(scopeKey.startsWith('sys:'))return presenceSectionNames[scopeKey.slice(4)]||'Другой раздел';
+    return scopeKey;
+  }
+  function presenceStatusMeta(user){
+    if(user.status==='online')return {label:'Онлайн · активен',dot:'presence-dot--online',detail:user.current_visit_started_at?'в сети '+formatDuration(user.current_online_seconds):''};
+    if(user.status==='idle')return {label:'Бездействует',dot:'presence-dot--idle',detail:'молчит '+formatDuration(user.idle_seconds)};
+    if(user.status==='session_only')return {label:'Вкладка закрыта',dot:'presence-dot--session',detail:'открытых сессий: '+user.live_sessions};
+    if(user.status==='invited')return {label:'Ожидает пароля',dot:'',detail:''};
+    if(user.status==='blocked')return {label:'Заблокирован',dot:'presence-dot--blocked',detail:''};
+    return {label:'Не в сети',dot:'',detail:''};
+  }
+  function presenceNode(tag,text,className){
+    const node=document.createElement(tag);
+    if(className)node.className=className;
+    if(text!==undefined&&text!==null)node.textContent=String(text);
+    return node;
+  }
+  function renderSelectedUserPresence(){
+    const box=el('selected-user-presence');
+    if(!box)return;
+    const user=typeof selectedUser==='function'?selectedUser():null;
+    const item=user&&presenceData?.users?.find(u=>u.id===user.id);
+    if(!item){box.hidden=true;box.textContent='';return;}
+    const meta=presenceStatusMeta(item);
+    const parts=['Статус: '+meta.label+(meta.detail?' ('+meta.detail+')':''),'сессий: '+item.live_sessions,'вкладок: '+item.tabs.length];
+    if(item.tabs.length){const first=item.tabs[0];parts.push('сейчас: '+presenceLocationText(first.section,first.app_code,first.app_title,first.app_path));}
+    if(item.last_activity_at)parts.push('активность: '+formatRelative(item.last_activity_at,presenceData.server_time)+' ('+formatMoscowTime(item.last_activity_at)+')');
+    box.textContent=parts.join(' · ');
+    box.hidden=false;
+  }
+  function renderPresenceSummary(data){
+    const countNode=el('presence-online-count');
+    const summaryNode=el('presence-summary');
+    const liveTotal=(data?.summary?.online_count||0)+(data?.summary?.idle_count||0);
+    if(countNode){countNode.textContent=String(liveTotal);countNode.hidden=liveTotal===0;}
+    if(!summaryNode||!data)return;
+    summaryNode.replaceChildren();
+    const cards=[
+      {label:'Онлайн (активны)',value:String(data.summary.online_count||0),sub:'действия за 3 мин'},
+      {label:'Бездействуют / в сессии',value:String((data.summary.idle_count||0)+' / '+(data.summary.session_only_count||0)),sub:'вкладок / открытых сессий'},
+      {label:'Время онлайн (период)',value:formatDuration(data.summary.period_online_seconds||0),sub:'сотрудников всего: '+(data.summary.total_users||0)},
+      {label:'Активное время (период)',value:formatDuration(data.summary.period_active_seconds||0),sub:(data.start_date===data.target_date?data.target_date:(data.start_date+' — '+data.target_date))+' МСК'},
+    ];
+    for(const item of cards){
+      const card=presenceNode('div',null,'presence-card');
+      card.append(presenceNode('div',item.label,'presence-card-label'),presenceNode('div',item.value,'presence-card-value'),presenceNode('div',item.sub,'presence-card-sub'));
+      summaryNode.append(card);
+    }
+  }
+  function renderPresence(){
+    if(!presenceData)return;
+    renderPresenceSummary(presenceData);
+    renderSelectedUserPresence();
+    const usersBody=el('presence-users'),visitsBody=el('presence-visits');
+    if(!usersBody||!visitsBody)return;
+    const filterValue=el('presence-filter')?.value||'all';
+    const searchValue=(el('presence-search')?.value||'').trim().toLowerCase();
+    const visitSelect=el('presence-visit-user');
+    if(visitSelect){
+      const before=visitSelect.value;
+      visitSelect.replaceChildren();
+      option(visitSelect,'','Все сотрудники');
+      for(const u of presenceData.users)option(visitSelect,u.id,u.name+' · '+u.username);
+      if([...visitSelect.options].some(o=>o.value===before))visitSelect.value=before;
+    }
+    const visitUser=visitSelect?.value||'';
+    const filteredUsers=presenceData.users.filter(u=>{
+      if(filterValue==='active_now'&&!['online','idle'].includes(u.status))return false;
+      if(filterValue==='online'&&u.status!=='online')return false;
+      if(filterValue==='offline'&&!['offline','session_only','invited','blocked'].includes(u.status))return false;
+      if(!searchValue)return true;
+      const tabText=u.tabs.map(t=>presenceLocationText(t.section,t.app_code,t.app_title,t.app_path)).join(' ').toLowerCase();
+      const scopeText=(u.period?.by_scope||[]).map(s=>presenceScopeLabel(s.scope_key,s.title)).join(' ').toLowerCase();
+      return u.name.toLowerCase().includes(searchValue)||u.username.toLowerCase().includes(searchValue)||tabText.includes(searchValue)||scopeText.includes(searchValue);
+    });
+    usersBody.replaceChildren();
+    if(!filteredUsers.length){
+      const tr=document.createElement('tr'),td=presenceNode('td','По выбранным условиям сотрудники не найдены.','muted');
+      td.colSpan=5;tr.append(td);usersBody.append(tr);
+    }else for(const u of filteredUsers){
+      const tr=document.createElement('tr');
+      const tdUser=document.createElement('td');
+      tdUser.append(presenceNode('strong',u.name));
+      if(u.is_admin)tdUser.append(presenceNode('span',u.is_primary?'Главный админ':'Админ','presence-badge'));
+      tdUser.append(presenceNode('div',u.username,'presence-sub'));
+      if(el('person')){
+        const linkBtn=presenceNode('button','Карточка','quiet presence-user-link');
+        linkBtn.type='button';
+        linkBtn.onclick=()=>{el('person').value=u.id;clear();render();renderAdminControls();renderSelectedUserPresence();el('tab-people')?.click();};
+        tdUser.append(linkBtn);
+      }
+      const tdStatus=document.createElement('td'),meta=presenceStatusMeta(u),badge=presenceNode('span',null,'presence-status');
+      badge.append(presenceNode('span',null,'presence-dot '+meta.dot),document.createTextNode(meta.label));
+      tdStatus.append(badge);
+      if(meta.detail)tdStatus.append(presenceNode('div',meta.detail,'presence-sub'));
+      if(u.current_visit_started_at)tdStatus.append(presenceNode('div','В сети с '+formatMoscowTime(u.current_visit_started_at),'presence-sub'));
+      const tdWhere=document.createElement('td');
+      if(u.tabs.length){
+        const top=u.tabs[0];
+        tdWhere.append(presenceNode('div',presenceLocationText(top.section,top.app_code,top.app_title,top.app_path)+(top.visible?'':' (в фоне)')));
+        tdWhere.append(presenceNode('div','Вкладок: '+u.tabs.length+' · сессий: '+u.live_sessions,'presence-sub'));
+        if(u.tabs.length>1){
+          const details=document.createElement('details');details.className='presence-tabs-details';
+          details.append(presenceNode('summary','Открытые вкладки ('+u.tabs.length+')'));
+          const ul=document.createElement('ul');ul.className='presence-tabs-list';
+          for(const tab of u.tabs){
+            ul.append(presenceNode('li',presenceLocationText(tab.section,tab.app_code,tab.app_title,tab.app_path)+(tab.visible?'':' (фон)')+' · акт. '+formatRelative(tab.last_activity_at,presenceData.server_time)));
+          }
+          details.append(ul);tdWhere.append(details);
+        }
+      }else{
+        tdWhere.append(presenceNode('div',u.live_sessions>0?('Сессий без вкладок: '+u.live_sessions):'—','presence-sub'));
+      }
+      const tdLast=document.createElement('td');
+      if(u.last_activity_at||u.last_seen_at){
+        const primaryTs=u.last_activity_at||u.last_seen_at;
+        tdLast.append(presenceNode('div',formatRelative(primaryTs,presenceData.server_time)));
+        tdLast.append(presenceNode('div',formatMoscowTime(primaryTs,true),'presence-sub'));
+        if(u.last_login)tdLast.append(presenceNode('div','Вход: '+formatMoscowTime(u.last_login),'presence-sub'));
+      }else{
+        tdLast.append(presenceNode('div',u.invited?'Ещё не входил':'Нет данных','presence-sub'));
+      }
+      const tdPeriod=document.createElement('td'),period=u.period||{};
+      tdPeriod.append(presenceNode('div','Онлайн: '+formatDuration(period.online_seconds||0)+' · Активен: '+formatDuration(period.active_seconds||0)));
+      tdPeriod.append(presenceNode('div','Заходов: '+(period.visits_count||0)+(period.first_seen_at?' · с '+formatMoscowTime(period.first_seen_at):''),'presence-sub'));
+      if(Array.isArray(period.by_scope)&&period.by_scope.length){
+        const ul=document.createElement('ul');ul.className='presence-scope-list';
+        for(const scope of period.by_scope.slice(0,5)){
+          ul.append(presenceNode('li',presenceScopeLabel(scope.scope_key,scope.title)+': '+formatDuration(scope.online_seconds)+' (акт. '+formatDuration(scope.active_seconds)+')'));
+        }
+        if(period.by_scope.length>5)ul.append(presenceNode('li','Ещё разделов: '+(period.by_scope.length-5)));
+        tdPeriod.append(ul);
+      }
+      tr.append(tdUser,tdStatus,tdWhere,tdLast,tdPeriod);
+      usersBody.append(tr);
+    }
+    const filteredVisits=(presenceData.visits||[]).filter(v=>{
+      if(visitUser&&v.user_id!==visitUser)return false;
+      if(!searchValue)return true;
+      const scopeNames=(v.apps_used||[]).map(s=>presenceScopeLabel(s)).join(' ').toLowerCase();
+      return v.name.toLowerCase().includes(searchValue)||v.username.toLowerCase().includes(searchValue)||scopeNames.includes(searchValue);
+    });
+    visitsBody.replaceChildren();
+    if(!filteredVisits.length){
+      const tr=document.createElement('tr'),td=presenceNode('td','За выбранный период сеансов нет.','muted');
+      td.colSpan=5;tr.append(td);visitsBody.append(tr);
+    }else for(const v of filteredVisits){
+      const tr=document.createElement('tr');
+      const tdWho=document.createElement('td');
+      tdWho.append(presenceNode('strong',v.name),presenceNode('div',v.username,'presence-sub'));
+      const tdStart=document.createElement('td');
+      tdStart.append(presenceNode('div',formatMoscowTime(v.started_at,true)));
+      const tdEnd=document.createElement('td');
+      if(v.is_live){
+        const liveBadge=presenceNode('span',null,'presence-status');
+        liveBadge.append(presenceNode('span',null,'presence-dot presence-dot--online'),document.createTextNode('В сети сейчас'));
+        tdEnd.append(liveBadge);
+      }else{
+        tdEnd.append(presenceNode('div',formatMoscowTime(v.ended_at||v.last_seen_at,true)));
+        if(v.end_reason)tdEnd.append(presenceNode('div',presenceEndReasons[v.end_reason]||v.end_reason,'presence-sub'));
+      }
+      const tdDur=document.createElement('td');
+      tdDur.append(presenceNode('div','Онлайн: '+formatDuration(v.online_seconds||0)),presenceNode('div','Активен: '+formatDuration(v.active_seconds||0),'presence-sub'));
+      const tdApps=document.createElement('td');
+      const used=(v.apps_used||[]).map(s=>presenceScopeLabel(s)).join(', ')||'—';
+      tdApps.append(presenceNode('div',used));
+      tdApps.append(presenceNode('div','Последний: '+presenceLocationText(v.last_section,v.last_app_code,v.last_app_title,v.last_app_path),'presence-sub'));
+      tr.append(tdWho,tdStart,tdEnd,tdDur,tdApps);
+      visitsBody.append(tr);
+    }
+  }
+  function updatePresencePresetButtons(){
+    if(!presenceQuery)return;
+    document.querySelectorAll('[data-presence-preset]').forEach(btn=>{
+      btn.classList.toggle('primary',btn.dataset.presencePreset===presenceQuery.preset);
+    });
+    if(el('presence-date'))el('presence-date').value=presenceQuery.date;
+  }
+  async function syncPresence(showBusy=false){
+    if(!el('pane-presence')||accessClosed||!state)return;
+    if(!presenceQuery)presenceQuery={preset:'today',date:moscowDateIso(0),days:1};
+    const own=++presenceEpoch;
+    presenceLastFetch=Date.now();
+    const statusBox=el('presence-status');
+    if(showBusy&&statusBox)statusBox.textContent='Обновляем присутствие…';
+    try{
+      const query='presence?date='+encodeURIComponent(presenceQuery.date)+'&days='+encodeURIComponent(String(presenceQuery.days));
+      const actual=await request(query);
+      if(own!==presenceEpoch||accessClosed)return;
+      presenceData=actual;
+      renderPresence();
+      if(statusBox)statusBox.textContent='Обновлено '+formatMoscowTime(actual.server_time,true)+' МСК.';
+    }catch(error){
+      if(own!==presenceEpoch||accessClosed)return;
+      if(statusBox)statusBox.textContent=error.message||'Не удалось загрузить присутствие.';
+    }
+  }
+  function clearPresenceState(){
+    presenceEpoch++;
+    presenceData=null;
+    if(presenceTimer){clearInterval(presenceTimer);presenceTimer=0;}
+    if(el('presence-online-count')){el('presence-online-count').textContent='0';el('presence-online-count').hidden=true;}
+    if(el('selected-user-presence')){el('selected-user-presence').textContent='';el('selected-user-presence').hidden=true;}
+    if(el('presence-users'))el('presence-users').replaceChildren();
+    if(el('presence-visits'))el('presence-visits').replaceChildren();
+    if(el('presence-summary'))el('presence-summary').replaceChildren();
+  }
+  function initPresence(){
+    if(!el('pane-presence'))return;
+    presenceQuery={preset:'today',date:moscowDateIso(0),days:1};
+    updatePresencePresetButtons();
+    document.querySelectorAll('[data-presence-preset]').forEach(btn=>{
+      btn.onclick=()=>{
+        const preset=btn.dataset.presencePreset;
+        if(preset==='today')presenceQuery={preset,date:moscowDateIso(0),days:1};
+        else if(preset==='yesterday')presenceQuery={preset,date:moscowDateIso(1),days:1};
+        else if(preset==='7d')presenceQuery={preset,date:moscowDateIso(0),days:7};
+        else if(preset==='30d')presenceQuery={preset,date:moscowDateIso(0),days:30};
+        updatePresencePresetButtons();
+        void syncPresence(true);
+      };
+    });
+    if(el('presence-date'))el('presence-date').onchange=()=>{
+      if(!el('presence-date').value)return;
+      presenceQuery={preset:'custom',date:el('presence-date').value,days:1};
+      updatePresencePresetButtons();
+      void syncPresence(true);
+    };
+    if(el('presence-filter'))el('presence-filter').onchange=renderPresence;
+    if(el('presence-search'))el('presence-search').oninput=renderPresence;
+    if(el('presence-visit-user'))el('presence-visit-user').onchange=renderPresence;
+    if(el('presence-refresh'))el('presence-refresh').onclick=()=>void syncPresence(true);
+    if(el('tab-presence'))el('tab-presence').addEventListener('click',()=>void syncPresence(false));
+    if(!presenceTimer){
+      presenceTimer=setInterval(()=>{
+        if(accessClosed||saving||document.hidden||!state||!el('pane-presence'))return;
+        const paneOpen=!el('pane-presence').hidden;
+        if(paneOpen||(Date.now()-presenceLastFetch>=30000))void syncPresence(false);
+      },10000);
+    }
+  }
+  function copyText(value,notice,fallbackField){
+    const box=el('invite-copy-status');
+    const done=()=>{if(box)box.textContent=notice;};
+    if(navigator.clipboard?.writeText){
+      navigator.clipboard.writeText(value).then(done,()=>{
+        fallbackField?.select();
+        if(box)box.textContent='Выделите текст и скопируйте вручную.';
+      });
+      return;
+    }
+    if(fallbackField){fallbackField.select();try{document.execCommand('copy');done();return;}catch{}}
+    if(box)box.textContent='Выделите текст и скопируйте вручную.';
+  }
+  if(el('invite-code'))el('invite-code').onclick=event=>event.currentTarget.select();
+  if(el('invite-message'))el('invite-message').onclick=event=>event.currentTarget.select();
+  if(el('copy-invite-code'))el('copy-invite-code').onclick=()=>copyText(el('invite-code').value,'Код скопирован.',el('invite-code'));
+  if(el('copy-invite-message'))el('copy-invite-message').onclick=()=>{
+    const login=el('invite-login').textContent.replace(/^Логин:\s*/,'');
+    const text=el('invite-message')?.value||formatInvitation(login,el('invite-code').value);
+    copyText(text,'Приглашение скопировано.',el('invite-message')||el('invite-code'));
+  };
+  function clear(){
+    const code=el('invite-code'), message=el('invite-message'), invitation=el('invitation'), link=el('invite-link'), copyStatus=el('invite-copy-status');
+    if(code)code.value='';
+    if(message)message.value='';
+    if(invitation)invitation.hidden=true;
+    if(link)link.href='/auth/basework/access';
+    if(copyStatus)copyStatus.textContent='';
+    if(typeof clearPresenceState==='function')clearPresenceState();
+  }
+  addEventListener('pagehide',clear);
+  addEventListener('pageshow',event=>{
+    if(!event.persisted)return;
+    clear();
+    if(accessClosed){location.reload();return;}
+    el('panel').hidden=true;run(load);
+  });
+  async function checkAccess(){
+    if(accessClosed||saving||document.hidden||!state)return;
+    try{
+      const actual=await request('state');
+      if(accessClosed||saving)return;
+      if(actual.actor_id!==state.actor_id||actual.main!==state.main){throw new Error('Сессия или уровень управления изменились. Обновите страницу.');}
+    }catch(error){
+      if(accessClosed||saving)return;
+      // После удаления полей опросы и запоздавшие ответы не восстанавливают панель.
+      accessClosed=true;
+      clear();el('panel').replaceChildren();el('panel').hidden=true;status(error.message);
+    }
+  }
+  addEventListener('focus',checkAccess);document.addEventListener('visibilitychange',checkAccess);setInterval(checkAccess,5000);run(load);if(typeof initPresence==='function')initPresence();
+})();
+</script>
+{% endblock %}

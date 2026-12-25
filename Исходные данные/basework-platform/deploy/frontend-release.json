@@ -1,0 +1,23 @@
+{
+    "build":  "BASEWORK_UI_PROFILE=basework-server npm run build",
+    "profile":  "basework-server",
+    "verified_bundle_endpoints":  [
+                                      "/api/v1/central/shell",
+                                      "/api/v1/central/launch",
+                                      "/api/v1/central/presence/ping",
+                                      "/office/basework/attempt",
+                                      "/office/basework/exchange",
+                                      "/office/ws"
+                                  ],
+    "files":  {
+                  "assets/index-C_E-Y0sP.js":  "07748e555d54a4198315b18e32ae0b642c1a0bdd5a79a8c9c8e174edee80cbcb",
+                  "assets/index-DW9-WoIv.css":  "af32302910d9eebb91e4be0fd7eff798e67f8a597a09e1e2f8e9b9abfc7b8925",
+                  "assets/theme-init.js":  "99a8cc2df2c8ce98533307ee98389005dc1d21971b9fb48bec8bb4d1ade681d8",
+                  "basework-icon.svg":  "adae271a71b24e844310596ee9280af064b45bda8a3b9db6f756ce6638bcfe9e",
+                  "fonts/golos-text.ttf":  "17bb58fb69aec2dfb047a2ebf52534023e9b688c97a6b7ac795b0a72912c2063",
+                  "fonts/OFL.txt":  "ff532f9e8789f09a9fdffc3c0954eedfb0a48be77b2e2eb90f5f82e4f347f50c",
+                  "index.html":  "8bea9a7a52ea9b583c22996d9a848cec0baf8d298306d490fb8591516184fbfe",
+                  "rooms-dark.svg":  "2fc2cb31fdf7ec0bae70f2975435e08aa0eda333a20b42710ad3322b8dccbd9c",
+                  "rooms-light.svg":  "8115b1e763c4e76900ef3e229b8739c064c1ad1a35b4c9a1a4848eaa36447078"
+              }
+}

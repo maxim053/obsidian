@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru" data-issuer="__BASEWORK_ISSUER__">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Загрузки</title>
+  <link rel="stylesheet" href="/bridge/main.css">
+  <script src="/bridge/main.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Загрузки</h1>
+    <p id="access" role="status">Проверяем доступ…</p>
+    <div id="workspace" hidden>
+      <div class="loads-bar">
+        <strong>Источники</strong>
+        <a id="airflow" class="action-link" href="https://airflow.example.internal/dags"
+           target="_blank" rel="noopener noreferrer" aria-label="Открыть Airflow в новой вкладке">
+          Открыть Airflow
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9m7 0v7H4V6h7"/></svg>
+        </a>
+      </div>
+      <section id="sources" aria-label="Источники">
+        <h2>Отправления Ozon</h2>
+        <form id="scope">
+          <label>Кабинет <select id="cabinet" name="cabinet" required></select></label>
+          <label>С <input id="date-from" name="date_from" type="date" required></label>
+          <label>По <input id="date-to" name="date_to" type="date" required></label>
+          <button type="submit">Проверить период</button>
+        </form>
+        <div class="result">
+          <p id="coverage" role="status"></p>
+          <div class="actions">
+            <button id="repair" class="primary" type="button" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7a8 8 0 0 0-14-2L3 8m0 0V3m0 5h5m-4 9a8 8 0 0 0 14 2l3-3m0 0v5m0-5h-5"/></svg>
+              Исправить
+            </button>
+            <a id="run" class="action-link" target="_blank" rel="noopener noreferrer" aria-label="Открыть запуск в Airflow в новой вкладке" hidden>Открыть запуск в Airflow</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

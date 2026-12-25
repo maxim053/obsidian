@@ -1,0 +1,46 @@
+<style>
+    @font-face { font-family: 'Golos Text'; src: url('/fonts/golos-text.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
+    :root { font-family: 'Golos Text', 'Segoe UI', sans-serif; --canvas: #f3f4f3; --surface: #fff; --subtle: #edf0f2; --text: #1d252b; --muted: #5b6872; --line: #d8dfe3; --accent: #09608f; --input: #f8f9fa; --action: #096b9e; --on-action: #fff; --error-bg: #fff1ef; }
+    :root[data-theme='dark'] { --canvas: #1b1d20; --surface: #24272b; --subtle: #30353b; --text: #f4f5f5; --muted: #adb7c0; --line: #3d444c; --accent: #85d2ff; --input: #1c1f23; --action: #85d2ff; --on-action: #122c3d; --error-bg: #3a2728; }
+    body { min-height: 100dvh; }
+    .login-theme { position: absolute; top: 24px; right: 28px; padding: 8px 12px; gap: 8px; color: var(--muted); border: 0; background: transparent; font-size: 13px; }
+    main.login-page { width: 100%; min-height: 100dvh; padding: 84px 24px 48px; display: grid; place-content: center; justify-items: center; }
+    .login-card { width: min(416px, calc(100vw - 48px)); padding: 36px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 12px 48px #0000000a; }
+    .login-brand { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 32px; color: var(--text); font-size: 25px; font-weight: 600; letter-spacing: -.9px; text-decoration: none; }
+    .login-card h1 { font-family: inherit; font-size: 28px; font-weight: 600; line-height: 1.25; letter-spacing: -.8px; text-align: center; margin-bottom: 10px; }
+    .login-intro { margin: 0 0 28px; color: var(--muted); text-align: center; font-size: 14px; line-height: 1.6; }
+    .login-card .field { margin-bottom: 20px; }
+    .login-card label { font-size: 13px; font-weight: 500; margin-bottom: 8px; }
+    .login-card input:not([type=hidden]):not([type=checkbox]):not([type=radio]), .login-card select { min-height: 48px; border-radius: 9px; background: var(--input); padding: 12px 14px; font-size: 16px; }
+    .login-card input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .login-submit, .login-card .primary { width: 100%; min-height: 48px; margin-top: 4px; border: 0; border-radius: 9px; background: var(--action); color: var(--on-action); font-weight: 600; }
+    .login-submit:hover, .login-card .primary:hover { background: var(--action); filter: brightness(1.08); }
+    .login-errors { padding: 12px 14px; margin-bottom: 20px; border-radius: 9px; background: var(--error-bg); }
+    .login-errors .errorlist { margin: 0; }
+    .login-card .field .errorlist { font-size: 13px; margin-bottom: 0; }
+    .login-access { margin: 24px 0 0; padding-top: 22px; border-top: 1px solid var(--line); text-align: center; font-size: 13px; line-height: 1.7; }
+    .login-access a { text-decoration: none; }
+    .login-access a:hover { text-decoration: underline; }
+    .login-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 18px; color: var(--muted); font-size: 13px; text-decoration: none; }
+    .login-back:hover { color: var(--text); }
+    @media (max-width: 480px) { main.login-page { padding: 76px 20px 28px; } .login-card { width: min(416px, calc(100vw - 40px)); padding: 28px 24px; border-radius: 16px; } .login-theme { top: 12px; right: 14px; } .login-card h1 { font-size: 25px; } }
+    @media (max-height: 650px) { main.login-page { place-content: start center; } }
+    @media (forced-colors: active) { .login-submit, .login-card .primary { border: 1px solid ButtonText; } }
+
+    main.login-page.narrow { max-width: none; }
+    .login-page.wide .login-card { width: min(1080px, calc(100vw - 48px)); }
+    .login-card { min-width: 0; }
+    .login-card .section { margin: 24px 0 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+    .login-card .intro { text-align: center; line-height: 1.6; margin-bottom: 24px; }
+    .login-card .back, .login-card .login-back { display: flex; justify-content: center; margin-top: 24px; }
+    .login-card .helptext, .login-card .form-help { color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 8px; }
+    .login-card .form-help ul { padding-left: 18px; margin: 0; }
+    .login-card .checkbox { display: flex; align-items: center; gap: 9px; }
+    .login-card .checkbox label { margin: 0; }
+    .login-card .errorlist { font-size: 13px; }
+    .login-card .qr { width: 100%; max-width: 260px; height: auto; margin: 20px auto; }
+    .login-card .codes { grid-template-columns: minmax(0, 1fr); }
+    .login-card .codes li { padding: 10px; border-radius: 9px; background: var(--subtle); }
+    .login-card .secondary-actions { margin-top: 20px; }
+    .login-card .primary:disabled { opacity: .6; cursor: wait; }
+  </style>

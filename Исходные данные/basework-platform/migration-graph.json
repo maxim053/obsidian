@@ -1,0 +1,147 @@
+{
+  "auth.0007_alter_validators_add_error_messages": [
+    "auth.0006_require_contenttypes_0002"
+  ],
+  "auth.0001_initial": [
+    "contenttypes.__first__"
+  ],
+  "auth.0005_alter_user_last_login_null": [
+    "auth.0004_alter_user_username_opts"
+  ],
+  "auth.0010_alter_group_name_max_length": [
+    "auth.0009_alter_user_last_name_max_length"
+  ],
+  "auth.0003_alter_user_email_max_length": [
+    "auth.0002_alter_permission_name_max_length"
+  ],
+  "auth.0009_alter_user_last_name_max_length": [
+    "auth.0008_alter_user_username_max_length"
+  ],
+  "auth.0004_alter_user_username_opts": [
+    "auth.0003_alter_user_email_max_length"
+  ],
+  "auth.0008_alter_user_username_max_length": [
+    "auth.0007_alter_validators_add_error_messages"
+  ],
+  "auth.0011_update_proxy_permissions": [
+    "auth.0010_alter_group_name_max_length",
+    "contenttypes.0002_remove_content_type_name"
+  ],
+  "auth.0002_alter_permission_name_max_length": [
+    "auth.0001_initial"
+  ],
+  "auth.0012_alter_user_first_name_max_length": [
+    "auth.0011_update_proxy_permissions"
+  ],
+  "auth.0006_require_contenttypes_0002": [
+    "auth.0005_alter_user_last_login_null",
+    "contenttypes.0002_remove_content_type_name"
+  ],
+  "contenttypes.0002_remove_content_type_name": [
+    "contenttypes.0001_initial"
+  ],
+  "contenttypes.0001_initial": [],
+  "sessions.0001_initial": [],
+  "ownership.0002_postgresql_ownership_guards": [
+    "ownership.0001_initial"
+  ],
+  "ownership.0001_initial": [],
+  "accounts.0002_immutable_invitation": [
+    "accounts.0001_initial",
+    "ownership.0002_postgresql_ownership_guards"
+  ],
+  "accounts.0001_initial": [
+    "ownership.0002_postgresql_ownership_guards"
+  ],
+  "otp_totp.0002_auto_20190420_0723": [
+    "otp_totp.0001_initial"
+  ],
+  "otp_totp.0001_initial": [
+    "ownership.__first__"
+  ],
+  "otp_totp.0003_add_timestamps": [
+    "otp_totp.0002_auto_20190420_0723"
+  ],
+  "otp_static.0001_initial": [
+    "ownership.__first__"
+  ],
+  "otp_static.0003_add_timestamps": [
+    "otp_static.0002_throttling"
+  ],
+  "otp_static.0002_throttling": [
+    "otp_static.0001_initial"
+  ],
+  "two_factor.0004_auto_20160205_1827": [
+    "two_factor.0003_auto_20150817_1733"
+  ],
+  "two_factor.0001_initial": [
+    "ownership.__first__"
+  ],
+  "two_factor.0007_auto_20201201_1019": [
+    "two_factor.0006_phonedevice_key_default"
+  ],
+  "two_factor.0006_phonedevice_key_default": [
+    "two_factor.0005_auto_20160224_0450"
+  ],
+  "two_factor.0003_auto_20150817_1733": [
+    "two_factor.0002_auto_20150110_0810"
+  ],
+  "two_factor.0005_auto_20160224_0450": [
+    "two_factor.0004_auto_20160205_1827"
+  ],
+  "two_factor.0001_squashed_0008_delete_phonedevice": [
+    "ownership.__first__"
+  ],
+  "two_factor.0008_delete_phonedevice": [
+    "two_factor.0007_auto_20201201_1019"
+  ],
+  "two_factor.0002_auto_20150110_0810": [
+    "two_factor.0001_initial"
+  ],
+  "account_security.0001_initial": [
+    "ownership.0002_postgresql_ownership_guards",
+    "ownership.__first__"
+  ],
+  "account_security.0002_revocation_guards": [
+    "account_security.0001_initial",
+    "ownership.0002_postgresql_ownership_guards",
+    "accounts.0002_immutable_invitation"
+  ],
+  "access_control.0002_access_guards": [
+    "access_control.0001_initial"
+  ],
+  "access_control.0001_initial": [
+    "account_security.0002_revocation_guards",
+    "ownership.0002_postgresql_ownership_guards",
+    "ownership.__first__"
+  ],
+  "access_control.0003_financial_schema": [
+    "access_control.0002_access_guards",
+    "ownership.0002_postgresql_ownership_guards"
+  ],
+  "data_isolation.0001_statement_and_row_policies": [
+    "access_control.0002_access_guards",
+    "sessions.0001_initial"
+  ],
+  "data_isolation.0002_financial_operations": [
+    "data_isolation.0001_statement_and_row_policies",
+    "access_control.0003_financial_schema"
+  ],
+  "basework.0003_oidc_attempt": [
+    "basework.0002_guards"
+  ],
+  "basework.0004_oidc_guards": [
+    "basework.0003_oidc_attempt"
+  ],
+  "basework.0001_initial": [
+    "account_security.0002_revocation_guards",
+    "ownership.__first__"
+  ],
+  "basework.0005_user_administration": [
+    "basework.0004_oidc_guards"
+  ],
+  "basework.0002_guards": [
+    "basework.0001_initial",
+    "data_isolation.0002_financial_operations"
+  ]
+}

@@ -1,0 +1,78 @@
+{% extends "account_security/base.html" %}
+{% block title %}{% if done %}Пароль установлен{% else %}Установите пароль{% endif %}{% endblock %}
+{% block content %}
+{% if done %}
+<h1>Пароль установлен</h1>
+<p class="intro" role="status">Войдите в BaseWork со своим логином и новым паролем.</p>
+<a class="button primary" href="{{ login_url|default:'/auth/basework/login' }}">Войти в BaseWork</a>
+{% else %}
+<h1>Установите пароль</h1>
+<p class="intro">Введите логин и одноразовый код от главного администратора.</p>
+<form method="post" class="section" id="invitation-form">
+  {% csrf_token %}
+  {% include "account_security/form_fields.html" %}
+  <div class="login-errors" id="client-error" role="alert" hidden></div>
+  <button class="primary" type="submit" id="invitation-submit">Установить пароль</button>
+</form>
+<a class="back" href="/auth/basework/login">Вернуться ко входу</a>
+<script>
+(() => {
+  const form = document.getElementById('invitation-form');
+  if (!form) return;
+  const clean = value => String(value || '').replace(/[\s\u200b\u200c\u200d\ufeff]+/g, '');
+  const box = document.getElementById('client-error');
+  const submit = document.getElementById('invitation-submit');
+  let submitted = false;
+  const showError = (message, target) => {
+    box.textContent = message;
+    box.hidden = false;
+    target?.focus();
+  };
+  form.addEventListener('submit', event => {
+    if (submitted) {
+      event.preventDefault();
+      return;
+    }
+    const username = form.elements.username;
+    const code = form.elements.code;
+    const p1 = form.elements.new_password1;
+    const p2 = form.elements.new_password2;
+    username.value = clean(username.value);
+    code.value = clean(code.value);
+    box.hidden = true;
+    box.textContent = '';
+    if (!username.value) {
+      event.preventDefault();
+      showError('Введите логин.', username);
+      return;
+    }
+    if (!code.value) {
+      event.preventDefault();
+      showError('Введите одноразовый код.', code);
+      return;
+    }
+    if (p1.value.length < 6) {
+      event.preventDefault();
+      showError('Пароль должен содержать минимум 6 символов.', p1);
+      return;
+    }
+    if (/^\d+$/.test(p1.value)) {
+      event.preventDefault();
+      showError('Пароль не может состоять только из цифр.', p1);
+      return;
+    }
+    if (p1.value !== p2.value) {
+      event.preventDefault();
+      showError('Введённые пароли не совпадают.', p2);
+      return;
+    }
+    submitted = true;
+    if (submit) {
+      submit.disabled = true;
+      submit.textContent = 'Сохраняем…';
+    }
+  });
+})();
+</script>
+{% endif %}
+{% endblock %}

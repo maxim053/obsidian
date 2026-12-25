@@ -1,0 +1,8 @@
+{
+  "python": "sha256:3e4812d846d23c6cb91e754ff41b33094ecba910b197ddc5076191abb3b60c64",
+  "postgres": "sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27",
+  "node": "26.7.0",
+  "host_python": "3.14.7",
+  "python_image_runtime": "3.14.8",
+  "theme": "1.0.0"
+}

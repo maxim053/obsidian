@@ -1,0 +1,73 @@
+{
+  "id": "internal-ads",
+  "title": "Сравнение карточек WB",
+  "ui_origin": "https://internal-ads.basework.example.internal",
+  "embed_path": "/embed/",
+  "backend_origin": "https://internal-ads.basework.example.internal",
+  "contract_major": 1,
+  "capabilities": [
+    "registry.v1",
+    "handoff.v1",
+    "permissions.v1",
+    "identity.v1",
+    "embed.v1",
+    "draft.v1"
+  ],
+  "ui_release": "0.2.0",
+  "schema_version": "1.0.0",
+  "theme_version": "1.0.0",
+  "actions": [
+    "open",
+    "reports.read",
+    "reports.upload",
+    "reports.delete",
+    "permissions.assign"
+  ],
+  "delegable_actions": [
+    "open",
+    "reports.read",
+    "reports.upload",
+    "reports.delete"
+  ],
+  "resource_types": [
+    "report"
+  ],
+  "routes": [
+    "/overview",
+    "/history"
+  ],
+  "roles": [
+    {
+      "code": "reader",
+      "name": "Просмотр отчётов",
+      "actions": [
+        "open",
+        "reports.read"
+      ],
+      "delegable": true
+    },
+    {
+      "code": "editor",
+      "name": "Загрузка и управление отчётами",
+      "actions": [
+        "open",
+        "reports.read",
+        "reports.upload",
+        "reports.delete"
+      ],
+      "delegable": true
+    },
+    {
+      "code": "application_admin",
+      "name": "Администратор приложения",
+      "actions": [
+        "open",
+        "reports.read",
+        "reports.upload",
+        "reports.delete",
+        "permissions.assign"
+      ],
+      "delegable": false
+    }
+  ]
+}

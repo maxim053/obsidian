@@ -1,0 +1,26 @@
+{% extends "account_security/base.html" %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+    {% if wizard.steps.current == 'token' %}
+      <h1 id="login-title">Подтверждение входа</h1>
+      <p class="login-intro">Введите код из приложения, чтобы завершить вход.</p>
+    {% else %}
+      <h1 id="login-title">Вход в аккаунт</h1>
+      <p class="login-intro">Ваш рабочий день начинается здесь.</p>
+    {% endif %}
+    <form method="post">
+      {% csrf_token %}
+      {{ wizard.management_form }}
+      {% if wizard.form.non_field_errors %}<div class="login-errors" role="alert">{{ wizard.form.non_field_errors }}</div>{% endif %}
+      {% for field in wizard.form.hidden_fields %}{{ field }}{% endfor %}
+      {% for field in wizard.form.visible_fields %}
+        <div class="field{% if field.field.widget.input_type == 'checkbox' %} checkbox{% endif %}">
+          {% if field.field.widget.input_type == 'checkbox' %}{{ field }}{{ field.label_tag }}{% else %}{{ field.label_tag }}{{ field }}{% endif %}
+          {% if field.errors %}<div role="alert">{{ field.errors }}</div>{% endif %}
+        </div>
+      {% endfor %}
+      <button class="login-submit" type="submit">{% if wizard.steps.current == 'token' %}Подтвердить{% else %}Войти{% endif %}</button>
+    </form>
+    {% if wizard.steps.current == 'auth' %}<p class="login-access"><a href="/auth/basework/access">Первый вход или восстановление пароля</a></p>{% endif %}
+  <a class="login-back" href="/basework/"><span aria-hidden="true">←</span> На рабочий стол</a>
+{% endblock %}

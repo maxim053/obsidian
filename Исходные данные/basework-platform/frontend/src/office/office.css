@@ -1,0 +1,588 @@
+/* Встроенный Офис BaseWork — токены theme-v1 (--bw-*) */
+
+:root {
+  --office-ok: #1e7a46;
+  --office-ok-bg: #ddf1e4;
+  --office-busy: #9a5b00;
+  --office-busy-bg: #fcefd9;
+  --office-danger: #b42318;
+  --office-danger-hover: #931c13;
+  --office-on-accent: #ffffff;
+  --office-shadow: 0 8px 28px rgba(29, 37, 43, 0.14);
+}
+
+:root[data-theme='dark'] {
+  --office-ok: #6fd394;
+  --office-ok-bg: #1f3a2a;
+  --office-busy: #f2b866;
+  --office-busy-bg: #45361f;
+  --office-danger: #e2554a;
+  --office-danger-hover: #f06d63;
+  --office-on-accent: #0b2232;
+  --office-shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
+}
+
+.office-page {
+  max-width: 1080px;
+  margin: 24px auto 96px;
+  padding: 0 36px;
+}
+
+.office-banner {
+  margin-bottom: 16px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: var(--office-busy-bg);
+  color: var(--office-busy);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.office-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.office-head h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.office-muted {
+  margin: 4px 0 0;
+  color: var(--bw-muted);
+  font-size: 13.5px;
+}
+
+.office-readonly-note {
+  font-size: 12.5px;
+  color: var(--bw-muted);
+  background: var(--bw-subtle);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.office-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.office-search {
+  position: relative;
+  flex: 1;
+  max-width: 420px;
+  display: block;
+}
+
+.office-search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--bw-muted);
+  pointer-events: none;
+}
+
+.office-search input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px 0 36px;
+  border-radius: 8px;
+  border: 1px solid var(--bw-line);
+  background: var(--bw-surface);
+  color: var(--bw-text);
+}
+
+.office-search input:focus {
+  outline: none;
+  border-color: var(--bw-accent);
+  box-shadow: 0 0 0 3px var(--bw-selected);
+}
+
+.office-segmented {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  background: var(--bw-subtle);
+  border-radius: 9px;
+}
+
+.shell .office-seg {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--bw-muted);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.shell .office-seg:hover {
+  color: var(--bw-text);
+}
+
+.shell .office-seg[aria-pressed='true'] {
+  background: var(--bw-surface);
+  color: var(--bw-text);
+  box-shadow: 0 0 0 1px var(--bw-line);
+}
+
+.office-list {
+  background: var(--bw-surface);
+  border: 1px solid var(--bw-line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.office-person {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 150px 136px;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 16px;
+  min-height: 60px;
+}
+
+.office-person + .office-person {
+  border-top: 1px solid var(--bw-line);
+}
+
+.office-person:hover {
+  background: color-mix(in srgb, var(--bw-subtle) 45%, var(--bw-surface));
+}
+
+.office-person-main {
+  min-width: 0;
+}
+
+.office-person-name {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.office-person.is-offline .office-person-name {
+  color: var(--bw-muted);
+}
+
+.office-you {
+  color: var(--bw-muted);
+  font-weight: 400;
+}
+
+.office-person-title {
+  color: var(--bw-muted);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.office-person-status-mobile {
+  display: none;
+}
+
+.office-person-action {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.office-avatar {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--bw-subtle);
+  color: var(--bw-text);
+  font-weight: 600;
+  font-size: 13px;
+  flex: none;
+}
+
+.office-avatar.is-lg {
+  width: 46px;
+  height: 46px;
+  font-size: 16px;
+}
+
+.office-avatar .office-dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--bw-surface);
+}
+
+.office-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.office-dot.is-online {
+  background: var(--office-ok);
+}
+
+.office-dot.is-busy {
+  background: var(--office-busy);
+}
+
+.office-dot.is-offline {
+  background: var(--bw-surface);
+  box-shadow: inset 0 0 0 1.8px var(--bw-muted);
+}
+
+.office-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.office-status.is-online {
+  color: var(--office-ok);
+}
+
+.office-status.is-busy {
+  color: var(--office-busy);
+}
+
+.office-status.is-offline {
+  color: var(--bw-muted);
+  font-weight: 400;
+}
+
+.office-status.is-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.office-status.is-pill.is-online {
+  background: var(--office-ok-bg);
+}
+
+.office-status.is-pill.is-busy {
+  background: var(--office-busy-bg);
+}
+
+.shell .office-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-weight: 500;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.shell .office-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.shell .office-btn-primary {
+  background: var(--bw-accent);
+  color: var(--office-on-accent);
+  border-color: transparent;
+}
+
+.shell .office-btn-secondary {
+  background: var(--bw-surface);
+  color: var(--bw-text);
+  border-color: var(--bw-line);
+}
+
+.shell .office-btn-secondary:hover:not(:disabled) {
+  background: var(--bw-subtle);
+}
+
+.shell .office-btn-secondary[aria-pressed='true'] {
+  background: var(--bw-selected);
+  border-color: var(--bw-accent);
+  color: var(--bw-accent);
+}
+
+.shell .office-btn-danger {
+  background: var(--office-danger);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.shell .office-btn-danger:hover:not(:disabled) {
+  background: var(--office-danger-hover);
+}
+
+.office-empty {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--bw-muted);
+}
+
+.office-skeleton {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+}
+
+.office-skeleton + .office-skeleton {
+  border-top: 1px solid var(--bw-line);
+}
+
+.office-sk-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bw-subtle);
+}
+
+.office-sk-lines {
+  flex: 1;
+  display: grid;
+  gap: 8px;
+}
+
+.office-sk-line {
+  height: 12px;
+  width: 36%;
+  border-radius: 6px;
+  background: var(--bw-subtle);
+}
+
+.office-sk-line.is-short {
+  width: 22%;
+}
+
+/* Глобальная панель звонка поверх всех разделов BaseWork */
+
+.office-call-dock {
+  position: fixed;
+  z-index: 40;
+  right: 24px;
+  bottom: 24px;
+  width: 336px;
+  background: var(--bw-surface);
+  border: 1px solid var(--bw-line);
+  border-radius: 12px;
+  box-shadow: var(--office-shadow);
+  padding: 16px;
+}
+
+.office-call-dock.is-incoming {
+  border-color: var(--bw-accent);
+}
+
+.office-call-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--bw-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.office-call-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.office-call-who {
+  min-width: 0;
+  flex: 1;
+}
+
+.office-call-name {
+  font-weight: 600;
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.office-call-state {
+  color: var(--bw-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.office-call-state.is-live {
+  color: var(--office-ok);
+  font-weight: 500;
+}
+
+.office-call-state.is-warn {
+  color: var(--office-busy);
+}
+
+.office-call-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.office-call-actions .office-btn {
+  flex: 1 1 0;
+}
+
+.office-pulse-ring {
+  position: relative;
+  display: inline-flex;
+}
+
+.office-pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--bw-accent);
+  opacity: 0.65;
+  animation: office-ring 1.6s ease-out infinite;
+}
+
+@keyframes office-ring {
+  from {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+.office-toasts {
+  position: fixed;
+  z-index: 45;
+  left: 50%;
+  top: 84px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(420px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.office-toast {
+  padding: 10px 14px;
+  background: var(--bw-surface);
+  color: var(--bw-text);
+  border: 1px solid var(--bw-line);
+  border-left: 3px solid var(--bw-accent);
+  border-radius: 8px;
+  box-shadow: var(--office-shadow);
+  font-size: 13.5px;
+  pointer-events: auto;
+}
+
+.office-toast.is-error {
+  border-left-color: var(--office-danger);
+}
+
+.office-toast.is-ok {
+  border-left-color: var(--office-ok);
+}
+
+/* Живой индикатор на кнопке Офиса в левой панели Shell */
+
+.shell-rail a.has-office-badge {
+  position: relative;
+}
+
+.office-rail-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--office-ok);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+}
+
+.office-rail-badge.is-call {
+  background: var(--bw-accent);
+  color: var(--office-on-accent);
+}
+
+@media (max-width: 860px) {
+  .office-page {
+    padding: 0 16px;
+  }
+  .office-person {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .office-person-status,
+  .office-person-title {
+    display: none;
+  }
+  .office-person-status-mobile {
+    display: flex;
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 640px) {
+  .office-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .office-search {
+    max-width: none;
+  }
+  .office-segmented {
+    align-self: flex-start;
+  }
+  .office-person {
+    padding: 10px 12px;
+    gap: 12px;
+  }
+  .shell .office-btn-call {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+  .office-btn-call span {
+    display: none;
+  }
+  .office-call-dock {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .office-pulse-ring::before {
+    animation: none;
+  }
+}

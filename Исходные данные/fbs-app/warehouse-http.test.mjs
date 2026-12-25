@@ -1,0 +1,43 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { inventoryFixture } from './test-support/inventory-fixture.mjs';
+
+test('HTTP: warehouse sections, shared scans, task locks, draft receipts and live moves keep working', async t => {
+  const f = await inventoryFixture(); t.after(() => f.close());
+  assert.equal((await f.request('/spread/sectors')).status, 401);
+  const admin = (await f.request('/login', { login: 'admin', password: 'inventory-test-only' })).cookie;
+  await f.request('/users', { create: true, login: 'picker', name: 'Ира', password: 'synthetic-password', role: 'picker' }, admin);
+  const picker = (await f.request('/login', { login: 'picker', password: 'synthetic-password' })).cookie;
+  const ok = async (path, body, cookie = picker) => { const r = await f.request(path, body, cookie); assert.equal(r.status, 200, `${path}: ${JSON.stringify(r.body)}`); return r.body; };
+  for (const path of ['/slots', '/spread/sectors', '/task/list', '/slot/check/list', '/slot/check/slots', '/label/search?q=рубашка']) await ok(path);
+  await ok('/slot?name=A-111'); await ok('/slot/where?id=good-1');
+  await ok('/spread/open', { src: 'A-111' }); await ok('/spread/target', { src: 'A-111', dst: 'B-222' });
+  const code = n => '010462045861087121' + String(n).padStart(13, '0');
+  const scan = { src: 'A-111', dst: 'B-222', code: code(1), acc: '1' };
+  await ok('/spread/scan', scan);
+  assert.equal((await f.request('/spread/scan', scan, picker)).status, 409);
+  assert.equal((await f.request('/spread/move', { src: 'A-111' }, picker)).status, 403);
+  const move = await ok('/spread/move', { src: 'A-111' }, admin);
+  assert.equal(move.qty, 1); assert.equal(f.state.docs.filter(d => d.type === 'move').length, 1);
+  await ok('/spread/scan', { ...scan, code: code(2) });
+  const appended = await ok('/spread/move', { src: 'A-111' }, admin);
+  assert.equal(appended.qty, 1); assert.equal(f.state.docs.filter(d => d.type === 'move').length, 1);
+  // A second warehouse has one recorded piece; a second scan is explicitly received as surplus.
+  await ok('/spread/scan', { ...scan, code: code(3), acc: '2' });
+  await ok('/spread/scan', { ...scan, code: code(4), acc: '2', enter: true });
+  const receipt = await ok('/spread/move', { src: 'A-111' }, admin);
+  assert.equal(receipt.entered, 1); assert.equal(f.state.docs.find(d => d.type === 'enter').applicable, false);
+  const restored = await ok('/spread?src=A-111'); assert.ok(restored.rows.length >= 3);
+  const task = await ok('/task', { goodId: 'good-1', dst: 'B-222', qty: 1 }, admin);
+  const id = task.task.id, group = '1:a-111';
+  await ok('/assembly/lock', { supply: `task:${id}`, group });
+  await ok('/task/scan', { id, src: 'A-111', acc: '1', code: code(5) });
+  await ok('/assembly/unlock', { supply: `task:${id}`, group });
+  const taskMoved = await ok('/task/move', { id }, admin); assert.equal(taskMoved.qty, 1);
+  await ok('/task/close', { id }, admin);
+  assert.equal((await f.request('/task', { goodId: 'good-1', dst: 'B-222', qty: 1 }, picker)).status, 403);
+  assert.equal((await f.request('/assembly/lock', { supply: 'task:999999', group }, picker)).status, 404);
+  const writes = f.state.writes.length;
+  assert.equal((await f.request('/spread/move', { src: 'A-111' }, admin)).status, 400);
+  assert.equal(f.state.writes.length, writes, 'refresh and repeated document formation cannot duplicate documents');
+});

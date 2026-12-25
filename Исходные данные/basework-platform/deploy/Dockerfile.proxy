@@ -1,0 +1,8 @@
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+USER root
+# Порт 8080 не требует файловой capability; процесс работает без привилегий.
+RUN setcap -r /usr/bin/caddy
+ENV XDG_CONFIG_HOME=/tmp/caddy-config XDG_DATA_HOME=/tmp/caddy-data
+USER 10001:10001
+ENTRYPOINT ["caddy"]

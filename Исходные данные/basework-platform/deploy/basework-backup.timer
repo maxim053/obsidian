@@ -1,0 +1,10 @@
+[Unit]
+Description=Ежедневный резерв BaseWork в 03:30 МСК
+
+[Timer]
+OnCalendar=*-*-* 00:30:00 UTC
+Persistent=true
+Unit=basework-backup.service
+
+[Install]
+WantedBy=timers.target
